@@ -927,3 +927,23 @@ a { text-decoration: none; color: inherit; }
 
     .contact-form-card { padding: 28px 20px; }
 }
+
+/* ── Legal Pages ───────────────────────────────────────────────────────────── */
+.legal-page { max-width: 760px; margin: 0 auto; padding: 60px 24px 80px; }
+.legal-page h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+.legal-page .legal-updated { font-size: 14px; color: var(--text-sub); margin-bottom: 48px; }
+.legal-page h2 { font-size: 18px; font-weight: 700; margin: 36px 0 12px; color: var(--text); }
+.legal-page p { font-size: 15px; color: var(--text-sub); line-height: 1.7; margin-bottom: 16px; }
+.legal-page strong { color: var(--text); }
+
+/* ── Footer Bottom Links ───────────────────────────────────────────────────── */
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { font-size: 13px; color: var(--text-muted); transition: color 0.15s; }
+.footer-bottom-links a:hover { color: var(--text-sub); }
+
+/* ── Cookie Banner ─────────────────────────────────────────────────────────── */
+.cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border2); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; z-index: 200; flex-wrap: wrap; }
+.cookie-banner p { font-size: 14px; color: var(--text-sub); margin: 0; }
+.cookie-banner a { color: var(--accent); text-decoration: underline; }
+.cookie-banner-btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 8px 20px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }

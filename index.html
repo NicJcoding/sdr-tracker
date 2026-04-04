@@ -240,17 +240,32 @@
                     </div>
                     <div class="footer-col">
                         <h4>Legal</h4>
-                        <a href="app.html#terms">Terms of Service</a>
-                        <a href="app.html#privacy">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="privacy.html#ccpa">Do Not Share My Info</a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>© 2026 SDR Tracker. All rights reserved.</span>
-                <a href="mailto:support@mysdrtracker.com">support@mysdrtracker.com</a>
+                <span>© 2026 SDR Tracker, Inc. All rights reserved.</span>
+                <div class="footer-bottom-links">
+                    <a href="terms.html">Terms</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="privacy.html#security">Security</a>
+                    <a href="contact.html">Contact</a>
+                </div>
             </div>
         </div>
     </footer>
+
+    <!-- ── COOKIE CONSENT BANNER ────────────────────────────────────────────── -->
+    <style>
+    #cookie-banner { display: none; }
+    </style>
+    <div class="cookie-banner" id="cookie-banner">
+        <p>We use essential cookies only for authentication. No tracking or advertising. <a href="privacy.html#cookies">Learn more</a></p>
+        <button class="cookie-banner-btn" id="cookie-accept">Got it</button>
+    </div>
 
     <script>
     // Mobile nav toggle
@@ -271,6 +286,17 @@
             navActions.classList.remove('open');
             hamburger.textContent = '☰';
         });
+    });
+
+    // Cookie consent banner
+    const cookieBanner = document.getElementById('cookie-banner');
+    const cookieAccept = document.getElementById('cookie-accept');
+    if (!localStorage.getItem('cookie-consent')) {
+        cookieBanner.style.display = 'flex';
+    }
+    cookieAccept.addEventListener('click', () => {
+        localStorage.setItem('cookie-consent', '1');
+        cookieBanner.style.display = 'none';
     });
     </script>
 

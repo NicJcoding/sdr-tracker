@@ -1,0 +1,79 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// auth.js
+// Initialises Firebase, exposes auth/db/functions handles, and provides
+// helpers for subscription/trial status checks used by both login.html and
+// app.html.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// firebase-config.js must be loaded before this file (it defines firebaseConfig)
+firebase.initializeApp(firebaseConfig);
+
+const auth      = firebase.auth();
+const db        = firebase.firestore();
+const functions = firebase.functions();
+
+// ── Constants ─────────────────────────────────────────────────────────────────
+const TRIAL_DAYS = 5;
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+/**
+ * Returns the Firestore user document for the given uid.
+ * Resolves to null if the document does not exist.
+ */
+async function getUserDoc(uid) {
+    const snap = await db.collection('users').doc(uid).get();
+    return snap.exists ? snap.data() : null;
+}
+
+/**
+ * Creates the Firestore user document for a brand-new signup.
+ */
+async function createUserDoc(uid, email) {
+    await db.collection('users').doc(uid).set({
+        email,
+        trial_start:         firebase.firestore.FieldValue.serverTimestamp(),
+        subscription_status: 'trial'
+    });
+}
+
+/**
+ * Computes how many full days of trial remain.
+ * Returns a negative number if the trial has expired.
+ * Returns TRIAL_DAYS if trial_start is null/missing (safe fallback).
+ */
+function trialDaysRemaining(userData) {
+    if (!userData || !userData.trial_start) return TRIAL_DAYS;
+    const startMs  = userData.trial_start.toDate().getTime();
+    const nowMs    = Date.now();
+    const elapsed  = (nowMs - startMs) / (1000 * 60 * 60 * 24); // days
+    return Math.ceil(TRIAL_DAYS - elapsed);
+}
+
+/**
+ * Returns one of three states for the current user:
+ *   'active'  – paid subscriber, full access
+ *   'trial'   – within the free trial window
+ *   'expired' – trial ended and not subscribed
+ */
+function getAccessState(userData) {
+    if (!userData) return 'expired';
+
+    const status = userData.subscription_status;
+
+    if (status === 'active') return 'active';
+
+    // past_due / cancelled still blocks after trial
+    const daysLeft = trialDaysRemaining(userData);
+    if (daysLeft > 0) return 'trial';
+
+    return 'expired';
+}
+
+/**
+ * Sign out the current user and redirect to login.html.
+ */
+async function signOut() {
+    await auth.signOut();
+    window.location.href = 'login.html';
+}

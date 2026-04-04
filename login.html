@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDR Tracker — Sign In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Logo -->
+            <a href="index.html" class="auth-logo">
+                <span class="logo-icon">⚡</span>
+                <span>SDR Tracker</span>
+            </a>
+
+            <a href="index.html" class="auth-back">← Back to home</a>
+
+            <h1 class="auth-title" id="auth-title">Sign In</h1>
+            <p class="auth-subtitle" id="auth-subtitle">Welcome back. Log in to your account.</p>
+
+            <!-- Error banner -->
+            <div class="auth-error" id="auth-error" style="display:none"></div>
+
+            <form id="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="auth-email">Email</label>
+                    <input
+                        type="email"
+                        id="auth-email"
+                        placeholder="you@company.com"
+                        autocomplete="email"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input
+                        type="password"
+                        id="auth-password"
+                        placeholder="••••••••"
+                        autocomplete="current-password"
+                        required
+                    />
+                </div>
+
+                <button type="submit" class="btn-primary auth-submit" id="auth-submit-btn">
+                    Sign In
+                </button>
+            </form>
+
+            <p class="auth-toggle">
+                <span id="auth-toggle-text">Don't have an account?</span>
+                <button class="link-btn" id="auth-toggle-btn">Sign Up</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (compat v10) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-functions-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+    // ── If already signed in, go straight to app ──────────────────────────────
+    auth.onAuthStateChanged(user => {
+        if (user) window.location.href = 'app.html';
+    });
+
+    // ── UI state ──────────────────────────────────────────────────────────────
+    let isSignUp = false;
+
+    const titleEl      = document.getElementById('auth-title');
+    const subtitleEl   = document.getElementById('auth-subtitle');
+    const submitBtn    = document.getElementById('auth-submit-btn');
+    const toggleText   = document.getElementById('auth-toggle-text');
+    const toggleBtn    = document.getElementById('auth-toggle-btn');
+    const errorEl      = document.getElementById('auth-error');
+    const passwordInput = document.getElementById('auth-password');
+
+    document.getElementById('auth-toggle-btn').addEventListener('click', () => {
+        isSignUp = !isSignUp;
+        errorEl.style.display = 'none';
+
+        if (isSignUp) {
+            titleEl.textContent    = 'Create Account';
+            subtitleEl.textContent = 'Start your 5-day free trial today.';
+            submitBtn.textContent  = 'Create Account';
+            toggleText.textContent = 'Already have an account?';
+            toggleBtn.textContent  = 'Sign In';
+            passwordInput.setAttribute('autocomplete', 'new-password');
+            passwordInput.setAttribute('minlength', '6');
+        } else {
+            titleEl.textContent    = 'Sign In';
+            subtitleEl.textContent = 'Welcome back. Log in to your account.';
+            submitBtn.textContent  = 'Sign In';
+            toggleText.textContent = "Don't have an account?";
+            toggleBtn.textContent  = 'Sign Up';
+            passwordInput.setAttribute('autocomplete', 'current-password');
+            passwordInput.removeAttribute('minlength');
+        }
+    });
+
+    // ── Form submit ───────────────────────────────────────────────────────────
+    document.getElementById('auth-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        errorEl.style.display = 'none';
+
+        const email    = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+
+        if (!email || !password) {
+            showError('Please enter your email and password.');
+            return;
+        }
+
+        submitBtn.disabled    = true;
+        submitBtn.textContent = isSignUp ? 'Creating account…' : 'Signing in…';
+
+        try {
+            if (isSignUp) {
+                const cred = await auth.createUserWithEmailAndPassword(email, password);
+                // Create Firestore user document with trial info
+                await createUserDoc(cred.user.uid, email);
+                window.location.href = 'app.html';
+            } else {
+                await auth.signInWithEmailAndPassword(email, password);
+                window.location.href = 'app.html';
+            }
+        } catch (err) {
+            submitBtn.disabled    = false;
+            submitBtn.textContent = isSignUp ? 'Create Account' : 'Sign In';
+            showError(friendlyError(err.code));
+        }
+    });
+
+    function showError(msg) {
+        errorEl.textContent    = msg;
+        errorEl.style.display  = 'block';
+    }
+
+    function friendlyError(code) {
+        const map = {
+            'auth/user-not-found':       'No account found with that email.',
+            'auth/wrong-password':       'Incorrect password. Please try again.',
+            'auth/email-already-in-use': 'An account with that email already exists.',
+            'auth/weak-password':        'Password must be at least 6 characters.',
+            'auth/invalid-email':        'Please enter a valid email address.',
+            'auth/too-many-requests':    'Too many attempts. Please wait a moment and try again.',
+            'auth/network-request-failed': 'Network error. Check your connection and try again.',
+        };
+        return map[code] || 'Something went wrong. Please try again.';
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper: check if user has active access (trial or paid) ────────────────
+    function hasAccess(userId) {
+      let userData = get(/databases/$(database)/documents/users/$(userId)).data;
+      let status = userData.get('subscription_status', 'trial');
+      let trialStart = userData.get('trial_start', null);
+      let trialExpired = trialStart != null &&
+        (request.time.toMillis() - trialStart.toMillis()) > (5 * 24 * 60 * 60 * 1000);
+      return status == 'active' || (status == 'trial' && !trialExpired);
+    }
+
+    // ── User document ──────────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Only allow updating specific safe fields — never let client set subscription_status
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && !('subscription_status' in request.resource.data.diff(resource.data).affectedKeys())
+        && !('stripe_customer_id' in request.resource.data.diff(resource.data).affectedKeys())
+        && !('stripe_subscription_id' in request.resource.data.diff(resource.data).affectedKeys());
+
+      allow create: if request.auth != null && request.auth.uid == userId;
+
+      // ── Logs subcollection ─────────────────────────────────────────────────
+      match /logs/{logId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+
+        allow write: if request.auth != null
+          && request.auth.uid == userId
+          && hasAccess(userId)
+          && request.resource.data.keys().hasAll(['date', 'calls', 'connects', 'emails', 'linkedin', 'sals', 'sqos'])
+          && request.resource.data.date is string
+          && request.resource.data.date.matches('\\d{4}-\\d{2}-\\d{2}')
+          && request.resource.data.calls is number
+          && request.resource.data.connects is number
+          && request.resource.data.emails is number
+          && request.resource.data.linkedin is number
+          && request.resource.data.sals is number
+          && request.resource.data.sqos is number
+          && request.resource.data.calls >= 0
+          && request.resource.data.connects >= 0
+          && request.resource.data.keys().size() <= 10;
+
+        allow delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // ── Journal subcollection ──────────────────────────────────────────────
+      match /journal/{entryId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+
+        allow write: if request.auth != null
+          && request.auth.uid == userId
+          && hasAccess(userId)
+          && request.resource.data.keys().hasAll(['date', 'body', 'createdAt'])
+          && request.resource.data.date is string
+          && request.resource.data.body is string
+          && request.resource.data.body.size() <= 10000
+          && request.resource.data.keys().size() <= 15;
+
+        allow delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // ── Deny everything else ──────────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

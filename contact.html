@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — SDR Tracker</title>
+    <meta name="description" content="Get in touch with the SDR Tracker team. We're here to help.">
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+    <!-- ── NAV ─────────────────────────────────────────────────────────────── -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">⚡</span>
+                <span>SDR Tracker</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="/#features">Features</a>
+                <a href="/#how-it-works">How It Works</a>
+                <a href="/#pricing">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions" id="nav-actions">
+                <a href="login.html" class="btn-nav-ghost">Sign In</a>
+                <a href="login.html" class="btn-nav-cta">Start Free Trial</a>
+            </div>
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- ── CONTACT HERO ─────────────────────────────────────────────────────── -->
+    <section class="contact-hero">
+        <div class="section-tag">Contact</div>
+        <h1>We're here to help</h1>
+        <p>Have a question, feedback, or need support? Send us a message and we'll get back to you within one business day.</p>
+    </section>
+
+    <!-- ── CONTACT GRID ─────────────────────────────────────────────────────── -->
+    <div class="contact-grid">
+
+        <!-- Info -->
+        <div class="contact-info">
+            <div class="contact-info-item">
+                <div class="contact-info-icon">✉️</div>
+                <div>
+                    <h4>Email</h4>
+                    <a href="mailto:support@mysdrtracker.com">support@mysdrtracker.com</a>
+                    <p>We reply within one business day.</p>
+                </div>
+            </div>
+            <div class="contact-info-item">
+                <div class="contact-info-icon">⚡</div>
+                <div>
+                    <h4>Quick Help</h4>
+                    <p>For billing questions, account issues, or feature requests — we've got you.</p>
+                </div>
+            </div>
+            <div class="contact-info-item">
+                <div class="contact-info-icon">🔒</div>
+                <div>
+                    <h4>Privacy &amp; Legal</h4>
+                    <p>For privacy, data deletion, or legal inquiries, email us directly at <a href="mailto:support@mysdrtracker.com">support@mysdrtracker.com</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-card">
+            <h3>Send a message</h3>
+            <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <label for="contact-name">Your Name</label>
+                    <input type="text" id="contact-name" placeholder="Jane Smith" required />
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Email Address</label>
+                    <input type="email" id="contact-email" placeholder="jane@company.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="contact-subject">Subject</label>
+                    <select id="contact-subject">
+                        <option value="">Select a topic...</option>
+                        <option value="billing">Billing &amp; Subscription</option>
+                        <option value="account">Account Issue</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="bug">Bug Report</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" placeholder="Tell us how we can help..." required></textarea>
+                </div>
+                <button type="submit" class="btn-contact-submit" id="contact-submit">Send Message</button>
+            </form>
+
+            <div class="contact-success" id="contact-success">
+                <div class="success-icon">✅</div>
+                <h4>Message sent!</h4>
+                <p>Thanks for reaching out. We'll get back to you at your email address within one business day.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚡</span>
+                        <span>SDR Tracker</span>
+                    </div>
+                    <p>The performance tracker built for sales reps who take their career seriously.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <a href="/#features">Features</a>
+                        <a href="/#pricing">Pricing</a>
+                        <a href="login.html">Sign In</a>
+                        <a href="login.html">Start Free Trial</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <a href="contact.html">Contact</a>
+                        <a href="contact.html">Support</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="app.html#terms">Terms of Service</a>
+                        <a href="app.html#privacy">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 SDR Tracker. All rights reserved.</span>
+                <a href="mailto:support@mysdrtracker.com">support@mysdrtracker.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // Mobile nav
+    const hamburger  = document.getElementById('nav-hamburger');
+    const navLinks   = document.getElementById('nav-links');
+    const navActions = document.getElementById('nav-actions');
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        navActions.classList.toggle('open');
+        hamburger.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+
+    // Contact form — mailto fallback (no backend needed)
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name    = document.getElementById('contact-name').value.trim();
+        const email   = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value;
+        const message = document.getElementById('contact-message').value.trim();
+
+        if (!name || !email || !message) return;
+
+        const btn = document.getElementById('contact-submit');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+
+        // Open mailto as fallback
+        const mailtoSubject = encodeURIComponent(`SDR Tracker Contact: ${subject || 'General'}`);
+        const mailtoBody    = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:support@mysdrtracker.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+        // Show success state after short delay
+        setTimeout(() => {
+            document.getElementById('contact-form').style.display = 'none';
+            document.getElementById('contact-success').style.display = 'block';
+        }, 800);
+    });
+    </script>
+
+</body>
+</html>

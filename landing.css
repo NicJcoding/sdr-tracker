@@ -116,7 +116,8 @@ a { text-decoration: none; color: inherit; }
     flex-shrink: 0;
 }
 
-.nav-logo .logo-icon { font-size: 20px; }
+.nav-logo svg { display: block; flex-shrink: 0; }
+.footer-logo svg { display: block; flex-shrink: 0; }
 
 .nav-links {
     display: flex;
@@ -665,7 +666,6 @@ a { text-decoration: none; color: inherit; }
     margin-bottom: 16px;
 }
 
-.footer-logo .logo-icon { font-size: 20px; }
 
 .footer-brand p {
     font-size: 14px;

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx firebase:*)",
+      "Read(//usr/local/bin/**)",
+      "Read(//Users/nicolasj/.nvm/**)",
+      "Read(//opt/homebrew/bin/**)",
+      "Bash(~/.nvm/versions/node/v22.14.0/bin/firebase deploy:*)",
+      "WebFetch(domain:www.notion.com)",
+      "WebFetch(domain:linear.app)",
+      "WebFetch(domain:superhuman.com)",
+      "WebFetch(domain:loom.com)",
+      "WebFetch(domain:www.intercom.com)",
+      "WebSearch",
+      "WebFetch(domain:www.lemonsqueezy.com)",
+      "WebFetch(domain:pageflows.com)",
+      "WebFetch(domain:saasframe.io)",
+      "WebFetch(domain:www.wearetenet.com)",
+      "WebFetch(domain:github.com)"
+    ]
+  }
+}

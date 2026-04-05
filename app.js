@@ -56,6 +56,7 @@ let editingJournalId   = null;
 let selectedTags       = [];
 let customTagsList     = [];
 let activeFilter       = 'all';
+let userQuota          = { calls: 0, sals: 0, sqos: 0 };
 
 initTheme();
 
@@ -97,6 +98,32 @@ function toast(msg) {
 
 function escapeHtml(str) {
     return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ── Personal Best Detection ───────────────────────────────────────────────────
+function checkPersonalBests(newLog) {
+    if (!newLog || editingId) return; // skip on edits
+    const prevLogs = logs; // snapshot before this log is added
+    if (prevLogs.length === 0) return;
+
+    const messages = [];
+    const calls    = num(newLog.calls);
+    const connects = num(newLog.connects);
+    const sals     = num(newLog.sals);
+
+    const bestCalls    = Math.max(...prevLogs.map(l => num(l.calls)));
+    const bestConnects = Math.max(...prevLogs.map(l => num(l.connects)));
+    const bestSals     = Math.max(...prevLogs.map(l => num(l.sals ?? l.meetings)));
+
+    if (calls > 0    && calls    > bestCalls)    messages.push(`🔥 New personal best — ${calls} calls!`);
+    if (connects > 0 && connects > bestConnects) messages.push(`🔥 New personal best — ${connects} connects!`);
+    if (sals > 0     && sals     > bestSals)     messages.push(`🏆 New personal best — ${sals} SALs in a day!`);
+
+    if (messages.length > 0) {
+        setTimeout(() => {
+            messages.forEach((msg, i) => setTimeout(() => toast(msg), i * 800));
+        }, 600);
+    }
 }
 
 // ── Subscription UI ───────────────────────────────────────────────────────────
@@ -173,9 +200,24 @@ function applyAccessUI(userData) {
 
     if (state === 'trial') {
         const days = trialDaysRemaining(userData);
-        const label = days === 1 ? '1 day' : `${days} days`;
-        document.getElementById('trial-banner-text').textContent =
-            `${label} left in your free trial`;
+
+        // Urgency-scaled banner message
+        let bannerMsg;
+        if (days <= 1) {
+            bannerMsg = 'Last day of your trial — keep everything you\'ve built';
+        } else if (days <= 2) {
+            bannerMsg = '2 days left — don\'t let your record disappear';
+        } else if (days <= 3) {
+            bannerMsg = '3 days left — build the habit before your trial ends';
+        } else {
+            bannerMsg = `${days} days left in your free trial`;
+        }
+        document.getElementById('trial-banner-text').textContent = bannerMsg;
+
+        // Shift banner color as deadline approaches
+        banner.classList.remove('trial-banner--warn', 'trial-banner--urgent');
+        if (days <= 1) banner.classList.add('trial-banner--urgent');
+        else if (days <= 3) banner.classList.add('trial-banner--warn');
 
         // Only show banner if not dismissed this session
         const dismissed = sessionStorage.getItem('trial-banner-dismissed');
@@ -184,7 +226,16 @@ function applyAccessUI(userData) {
         return;
     }
 
-    // expired
+    // expired — loss-aversion paywall framing
+    const trialStart = userData.trial_start ? userData.trial_start.toDate() : null;
+    const daysBuilt  = trialStart
+        ? Math.max(1, Math.round((Date.now() - trialStart.getTime()) / (1000 * 60 * 60 * 24)))
+        : 5;
+    const paywallSubtitle = document.getElementById('paywall-subtitle');
+    if (paywallSubtitle) {
+        paywallSubtitle.textContent =
+            `You've built ${daysBuilt} day${daysBuilt === 1 ? '' : 's'} of your career record. Subscribe to keep full access — your data isn't going anywhere.`;
+    }
     banner.style.display  = 'none';
     overlay.style.display = 'flex';
 }
@@ -194,7 +245,11 @@ function applyAccessUI(userData) {
  */
 async function startCheckout(buttonEl) {
     buttonEl.disabled    = true;
-    buttonEl.textContent = 'Loading…';
+    buttonEl.textContent = 'Connecting to Stripe…';
+    // Show progressive message after 2s so user knows it's not frozen
+    const msgTimer = setTimeout(() => {
+        if (buttonEl.disabled) buttonEl.textContent = 'Almost there…';
+    }, 2000);
 
     try {
         const idToken = await auth.currentUser.getIdToken();
@@ -209,13 +264,16 @@ async function startCheckout(buttonEl) {
                 body: JSON.stringify({})
             }
         );
+        clearTimeout(msgTimer);
         const data = await response.json();
         if (data.url) {
+            buttonEl.textContent = 'Redirecting…';
             window.location.href = data.url;
         } else {
             throw new Error(data.error || 'Unknown error');
         }
     } catch (err) {
+        clearTimeout(msgTimer);
         console.error('Checkout error:', err);
         toast('Could not start checkout. Please try again.');
         buttonEl.disabled    = false;
@@ -230,6 +288,11 @@ function calculateStreak() {
     const check = new Date();
     let streak = 0;
 
+    function isWeekend(date) {
+        const day = date.getDay(); // 0 = Sunday, 6 = Saturday
+        return day === 0 || day === 6;
+    }
+
     // If today has no log yet, start checking from yesterday
     if (!logDates.has(check.toISOString().slice(0, 10))) {
         check.setDate(check.getDate() - 1);
@@ -238,9 +301,14 @@ function calculateStreak() {
     while (true) {
         const iso = check.toISOString().slice(0, 10);
         if (logDates.has(iso)) {
+            // Day has a log — count it and keep going back
             streak++;
             check.setDate(check.getDate() - 1);
+        } else if (isWeekend(check)) {
+            // Weekend with no log — skip it, don't break the streak
+            check.setDate(check.getDate() - 1);
         } else {
+            // Weekday with no log — streak is broken
             break;
         }
     }
@@ -290,19 +358,26 @@ function updateDashboard() {
 
     empty.style.display = filtered.length === 0 ? 'block' : 'none';
 
-    const totals = { calls: 0, connects: 0, emails: 0, linkedin: 0, sals: 0, sqos: 0 };
+    const totals = { calls: 0, connects: 0, emails: 0, linkedin: 0, sals: 0, sqos: 0, pipeline: 0, deals: 0, revenue: 0 };
     filtered.forEach(l => {
         totals.calls    += num(l.calls);
         totals.connects += num(l.connects);
         totals.emails   += num(l.emails);
         totals.linkedin += num(l.linkedin);
-        // support old entries that used 'meetings' field
         totals.sals     += num(l.sals ?? l.meetings);
         totals.sqos     += num(l.sqos);
+        totals.pipeline += num(l.pipelineCreated);
+        totals.deals    += num(l.dealsClosed);
+        totals.revenue  += num(l.revenueClosed);
     });
 
     const days = filtered.length || 1;
     const avg  = v => (v / days).toFixed(1);
+
+    const fmtMoney = n => n === 0 ? '$0' : n >= 1000000
+        ? '$' + (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M'
+        : n >= 1000 ? '$' + Math.round(n / 1000) + 'K'
+        : '$' + n.toLocaleString();
 
     document.getElementById('stat-calls').textContent    = totals.calls;
     document.getElementById('stat-connects').textContent = totals.connects;
@@ -311,6 +386,9 @@ function updateDashboard() {
     document.getElementById('stat-sals').textContent     = totals.sals;
     document.getElementById('stat-sqos').textContent     = totals.sqos;
     document.getElementById('stat-days').textContent     = filtered.length;
+    document.getElementById('stat-pipeline').textContent = fmtMoney(totals.pipeline);
+    document.getElementById('stat-deals-closed').textContent = `${totals.deals} deal${totals.deals !== 1 ? 's' : ''} closed`;
+    document.getElementById('stat-revenue').textContent  = fmtMoney(totals.revenue);
 
     document.getElementById('stat-calls-avg').textContent    = `${avg(totals.calls)} avg/day`;
     document.getElementById('stat-connects-avg').textContent = `${avg(totals.connects)} avg/day`;
@@ -337,6 +415,50 @@ function updateDashboard() {
     // Rebuild charts
     buildFunnelChart(totals);
     buildActivityChart(logs);
+
+    updateQuotaBars();
+}
+
+// ── Quota Progress Bars ───────────────────────────────────────────────────────
+function updateQuotaBars() {
+    const section = document.getElementById('quota-section');
+    const barsEl  = document.getElementById('quota-bars');
+    if (!section || !barsEl) return;
+
+    const { calls: qCalls, sals: qSals, sqos: qSqos } = userQuota;
+    if (!qCalls && !qSals && !qSqos) {
+        section.style.display = 'none';
+        return;
+    }
+
+    // Get this month's totals
+    const monthLogs = getFilteredLogs('month');
+    const mCalls = monthLogs.reduce((s,l) => s + num(l.calls), 0);
+    const mSals  = monthLogs.reduce((s,l) => s + num(l.sals ?? l.meetings), 0);
+    const mSqos  = monthLogs.reduce((s,l) => s + num(l.sqos), 0);
+
+    const metrics = [
+        { label: 'Calls', current: mCalls, target: qCalls, color: '#4f9cf9' },
+        { label: 'SALs',  current: mSals,  target: qSals,  color: '#fb923c' },
+        { label: 'SQOs',  current: mSqos,  target: qSqos,  color: '#34d399' },
+    ].filter(m => m.target > 0);
+
+    section.style.display = 'block';
+    barsEl.innerHTML = metrics.map(m => {
+        const pct     = Math.min(100, m.target > 0 ? Math.round((m.current / m.target) * 100) : 0);
+        const label   = pct >= 100 ? '🎉 Done!' : `${m.current} / ${m.target}`;
+        return `
+        <div class="quota-bar-row">
+            <div class="quota-bar-label">
+                <span>${m.label}</span>
+                <span class="quota-bar-count ${pct >= 100 ? 'quota-done' : ''}">${label}</span>
+            </div>
+            <div class="quota-bar-track">
+                <div class="quota-bar-fill" style="width:${pct}%;background:${m.color};"></div>
+            </div>
+            <span class="quota-bar-pct">${pct}%</span>
+        </div>`;
+    }).join('');
 }
 
 // ── Charts ────────────────────────────────────────────────────────────────────
@@ -535,16 +657,44 @@ function updateHistory() {
             <td>${num(log.linkedin)}</td>
             <td><strong>${num(log.sals ?? log.meetings)}</strong></td>
             <td><strong>${num(log.sqos)}</strong></td>
+            <td class="td-money">${num(log.pipelineCreated) > 0 ? '$' + num(log.pipelineCreated).toLocaleString() : '—'}</td>
+            <td class="td-money">${num(log.revenueClosed) > 0 ? '$' + num(log.revenueClosed).toLocaleString() : '—'}</td>
             <td class="td-notes" title="${escapeHtml(log.notes)}">${escapeHtml(log.notes) || '—'}</td>
             <td>
                 <div class="td-actions">
-                    <button class="btn-icon" data-action="edit" data-id="${escapeHtml(log.id)}" title="Edit">✏️</button>
-                    <button class="btn-icon delete" data-action="delete-log" data-id="${escapeHtml(log.id)}" title="Delete">🗑️</button>
+                    <button class="btn-icon-label" data-action="edit" data-id="${escapeHtml(log.id)}">✏️ Edit</button>
+                    <button class="btn-icon-label delete" data-action="delete-log" data-id="${escapeHtml(log.id)}">🗑️ Delete</button>
                 </div>
             </td>
         </tr>
     `).join('');
 }
+
+// ── CSV Export ────────────────────────────────────────────────────────────────
+function exportCSV() {
+    if (logs.length === 0) { toast('No data to export.'); return; }
+    const headers = ['Date','Calls','Connects','Emails','LinkedIn','SALs','SQOs','Pipeline Sourced','Deals Closed','Revenue Closed','Notes'];
+    const rows = [...logs]
+        .sort((a,b) => a.date.localeCompare(b.date))
+        .map(l => [
+            l.date,
+            num(l.calls), num(l.connects), num(l.emails), num(l.linkedin),
+            num(l.sals ?? l.meetings), num(l.sqos),
+            num(l.pipelineCreated), num(l.dealsClosed), num(l.revenueClosed),
+            (l.notes || '').replace(/"/g, '""')
+        ].map((v,i) => i === 10 ? `"${v}"` : v).join(','));
+    const csv  = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = `sdr-tracker-${todayISO()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('CSV downloaded!');
+}
+
+document.getElementById('export-csv-btn')?.addEventListener('click', exportCSV);
 
 // ── Firestore CRUD ────────────────────────────────────────────────────────────
 
@@ -604,9 +754,17 @@ function startEdit(id) {
     document.getElementById('connects').value = log.connects || '';
     document.getElementById('emails').value   = log.emails   || '';
     document.getElementById('linkedin').value = log.linkedin || '';
-    document.getElementById('sals').value     = log.sals ?? log.meetings ?? '';
-    document.getElementById('sqos').value     = log.sqos     || '';
-    document.getElementById('notes').value    = log.notes    || '';
+    document.getElementById('sals').value             = log.sals ?? log.meetings ?? '';
+    document.getElementById('sqos').value             = log.sqos             || '';
+    document.getElementById('pipeline-created').value = log.pipelineCreated  || '';
+    document.getElementById('deals-closed').value     = log.dealsClosed      || '';
+    document.getElementById('revenue-closed').value   = log.revenueClosed    || '';
+    document.getElementById('notes').value            = log.notes            || '';
+    // expand revenue section if there's data
+    if (log.pipelineCreated || log.dealsClosed || log.revenueClosed) {
+        document.getElementById('revenue-fields').style.display = 'block';
+        document.getElementById('revenue-toggle-arrow').textContent = '⌄';
+    }
 
     document.getElementById('submit-btn').textContent    = 'Update Activity';
     document.getElementById('cancel-edit').style.display = '';
@@ -617,6 +775,8 @@ function startEdit(id) {
 function cancelEdit() {
     editingId = null;
     document.getElementById('log-form').reset();
+    document.getElementById('revenue-fields').style.display = 'none';
+    document.getElementById('revenue-toggle-arrow').textContent = '›';
     document.getElementById('date').value                = todayISO();
     document.getElementById('submit-btn').textContent    = 'Save Activity';
     document.getElementById('cancel-edit').style.display = 'none';
@@ -647,14 +807,17 @@ document.getElementById('log-form').addEventListener('submit', async function(e)
     submitBtn.textContent = editingId ? 'Updating…' : 'Saving…';
 
     const data = {
-        date:     date,
-        calls:    num(document.getElementById('calls').value),
-        connects: num(document.getElementById('connects').value),
-        emails:   num(document.getElementById('emails').value),
-        linkedin: num(document.getElementById('linkedin').value),
-        sals:     num(document.getElementById('sals').value),
-        sqos:     num(document.getElementById('sqos').value),
-        notes:    document.getElementById('notes').value.trim(),
+        date:            date,
+        calls:           num(document.getElementById('calls').value),
+        connects:        num(document.getElementById('connects').value),
+        emails:          num(document.getElementById('emails').value),
+        linkedin:        num(document.getElementById('linkedin').value),
+        sals:            num(document.getElementById('sals').value),
+        sqos:            num(document.getElementById('sqos').value),
+        pipelineCreated: num(document.getElementById('pipeline-created').value),
+        dealsClosed:     num(document.getElementById('deals-closed').value),
+        revenueClosed:   num(document.getElementById('revenue-closed').value),
+        notes:           document.getElementById('notes').value.trim(),
     };
 
     try {
@@ -664,6 +827,7 @@ document.getElementById('log-form').addEventListener('submit', async function(e)
         } else {
             await addLog(data);
             toast('Activity saved!');
+            checkPersonalBests(data);
         }
         cancelEdit();
     } catch (err) {
@@ -742,6 +906,23 @@ document.getElementById('paywall-subscribe-btn')?.addEventListener('click', func
     startCheckout(this);
 });
 
+// Reset subscribe buttons when user returns from Stripe via browser back button.
+// The browser restores the page from bfcache with buttons frozen in "Redirecting…" state.
+window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+        const btns = [
+            document.getElementById('trial-subscribe-btn'),
+            document.getElementById('paywall-subscribe-btn'),
+            document.getElementById('settings-subscribe-btn'),
+        ];
+        btns.forEach(btn => {
+            if (!btn) return;
+            btn.disabled    = false;
+            btn.textContent = btn.dataset.originalText || btn.textContent;
+        });
+    }
+});
+
 document.getElementById('paywall-signout-btn')?.addEventListener('click', signOut);
 
 // ── Dismiss trial banner ──────────────────────────────────────────────────────
@@ -757,6 +938,15 @@ document.getElementById('signout-btn').addEventListener('click', signOut);
 
 function populateSettings(user, userData) {
     document.getElementById('settings-email').value = user.email || '';
+
+    // Load quota from user doc
+    if (userData.quota) {
+        userQuota = userData.quota;
+        const q = userQuota;
+        if (document.getElementById('quota-calls')) document.getElementById('quota-calls').value = q.calls || '';
+        if (document.getElementById('quota-sals'))  document.getElementById('quota-sals').value  = q.sals  || '';
+        if (document.getElementById('quota-sqos'))  document.getElementById('quota-sqos').value  = q.sqos  || '';
+    }
 
     // Billing status
     const state = getAccessState(userData);
@@ -839,6 +1029,29 @@ document.getElementById('settings-subscribe-btn').addEventListener('click', func
     startCheckout(this);
 });
 
+// ── Quota save ────────────────────────────────────────────────────────────────
+document.getElementById('save-quota-btn')?.addEventListener('click', async () => {
+    const btn = document.getElementById('save-quota-btn');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    userQuota = {
+        calls: num(document.getElementById('quota-calls').value),
+        sals:  num(document.getElementById('quota-sals').value),
+        sqos:  num(document.getElementById('quota-sqos').value),
+    };
+    try {
+        await db.collection('users').doc(currentUid).update({ quota: userQuota });
+        toast('Targets saved!');
+        updateQuotaBars();
+    } catch(err) {
+        console.error('Quota save error:', err);
+        toast('Could not save targets.');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Targets';
+    }
+});
+
 // ── Journal ───────────────────────────────────────────────────────────────────
 
 function journalCollection() {
@@ -876,7 +1089,20 @@ function getDayStats(date) {
     const inner = items.map(i =>
         `<div class="journal-stat"><span class="journal-stat-value">${i.val}</span><span class="journal-stat-label">${i.label}</span></div>`
     ).join('');
-    return `<div class="journal-day-stats">${inner}</div>`;
+    const statsId = `stats-${date}`;
+    return `
+        <div class="journal-day-stats-toggle" onclick="
+            var el = document.getElementById('${statsId}');
+            var arrow = this.querySelector('.stats-arrow');
+            var open = el.style.display !== 'none';
+            el.style.display = open ? 'none' : 'flex';
+            arrow.textContent = open ? '›' : '⌄';
+            this.classList.toggle('stats-open', !open);
+        ">
+            <span class="stats-toggle-label">📊 View stats for this day</span>
+            <span class="stats-arrow">›</span>
+        </div>
+        <div class="journal-day-stats" id="${statsId}" style="display:none">${inner}</div>`;
 }
 
 function getEntryBorderClass(tags) {
@@ -917,8 +1143,8 @@ function renderJournalFeed() {
                     ${entry.title ? `<div class="journal-entry-title">${escapeHtml(entry.title)}</div>` : ''}
                 </div>
                 <div class="journal-entry-actions">
-                    <button class="btn-icon" data-action="edit-journal" data-id="${escapeHtml(entry.id)}" title="Edit">✏️</button>
-                    <button class="btn-icon delete" data-action="delete-journal" data-id="${escapeHtml(entry.id)}" title="Delete">🗑️</button>
+                    <button class="btn-icon-label" data-action="edit-journal" data-id="${escapeHtml(entry.id)}">✏️ Edit</button>
+                    <button class="btn-icon-label delete" data-action="delete-journal" data-id="${escapeHtml(entry.id)}">🗑️ Delete</button>
                 </div>
             </div>
             ${getDayStats(entry.date)}
@@ -1113,7 +1339,7 @@ document.querySelectorAll('.filter-tag').forEach(btn => {
 
 // ── Quick Log Wizard ───────────────────────────────────────────────────────────
 (function () {
-    const SLIDES = ['ql-slide-0', 'ql-slide-1', 'ql-slide-2', 'ql-slide-3', 'ql-slide-4'];
+    const SLIDES = ['ql-slide-0', 'ql-slide-1', 'ql-slide-2', 'ql-slide-3', 'ql-slide-4', 'ql-slide-5'];
     const INPUTS = ['ql-calls', 'ql-connects', 'ql-sals', 'ql-sqos'];
     const DOTS   = document.querySelectorAll('.ql-dot');
     let current  = 0;
@@ -1123,7 +1349,9 @@ document.querySelectorAll('.filter-tag').forEach(btn => {
         SLIDES.forEach((id, i) => {
             const el = document.getElementById(id);
             el.classList.remove('active', 'slide-back');
+            el.style.display = 'none';
             if (i === index) {
+                el.style.display = '';
                 el.classList.add('active');
                 if (back) el.classList.add('slide-back');
             }
@@ -1141,13 +1369,15 @@ document.querySelectorAll('.filter-tag').forEach(btn => {
 
         // Next button label
         const nextBtn = document.getElementById('ql-next');
-        if (index === 3) nextBtn.textContent = 'Save →';
-        else if (index === 4) nextBtn.textContent = 'Done';
+        if (index === 4) nextBtn.textContent = 'Save →';
+        else if (index === 5) nextBtn.textContent = 'Done';
         else nextBtn.textContent = 'Next →';
 
         // Focus input
         if (index < 4) {
             setTimeout(() => document.getElementById(INPUTS[index]).focus(), 50);
+        } else if (index === 4) {
+            setTimeout(() => document.getElementById('ql-notes').focus(), 50);
         }
     }
 
@@ -1155,6 +1385,7 @@ document.querySelectorAll('.filter-tag').forEach(btn => {
         current = 0;
         goingBack = false;
         INPUTS.forEach(id => document.getElementById(id).value = '');
+        document.getElementById('ql-notes').value = '';
         showSlide(0);
         document.getElementById('quicklog-overlay').style.display = 'flex';
     }
@@ -1168,6 +1399,7 @@ document.querySelectorAll('.filter-tag').forEach(btn => {
         const connects = parseInt(document.getElementById('ql-connects').value) || 0;
         const sals     = parseInt(document.getElementById('ql-sals').value)     || 0;
         const sqos     = parseInt(document.getElementById('ql-sqos').value)     || 0;
+        const notes    = document.getElementById('ql-notes').value.trim();
 
         // Random closing message
         const closingMessages = [
@@ -1192,14 +1424,14 @@ document.querySelectorAll('.filter-tag').forEach(btn => {
             <div class="ql-summary-stat"><span class="ql-summary-val">${sals}</span><span class="ql-summary-key">SALs</span></div>
             <div class="ql-summary-stat"><span class="ql-summary-val">${sqos}</span><span class="ql-summary-key">SQOs</span></div>
         `;
-        current = 4;
-        showSlide(4);
+        current = 5;
+        showSlide(5);
 
         // Save to Firestore (same as log form)
         try {
             const today = todayISO();
             const existing = logs.find(l => l.date === today);
-            const data = { date: today, calls, connects, sals, sqos, emails: existing ? num(existing.emails) : 0, linkedin: existing ? num(existing.linkedin) : 0, notes: existing ? (existing.notes || '') : '' };
+            const data = { date: today, calls, connects, sals, sqos, emails: existing ? num(existing.emails) : 0, linkedin: existing ? num(existing.linkedin) : 0, notes: notes || (existing ? (existing.notes || '') : '') };
             if (existing) {
                 await db.collection('users').doc(currentUid).collection('logs').doc(existing.id).update(data);
             } else {
@@ -1216,8 +1448,8 @@ document.querySelectorAll('.filter-tag').forEach(btn => {
     document.getElementById('quicklog-close').addEventListener('click', closeQuickLog);
 
     document.getElementById('ql-next').addEventListener('click', () => {
-        if (current === 4) { closeQuickLog(); return; }
-        if (current === 3) { saveQuickLog(); return; }
+        if (current === 5) { closeQuickLog(); return; }
+        if (current === 4) { saveQuickLog(); return; }
         current++;
         showSlide(current, false);
     });
@@ -1348,6 +1580,7 @@ auth.onAuthStateChanged(async user => {
 
 // ── Report ─────────────────────────────────────────────────────────────────────
 let reportRange = 'all';
+let reportMode  = 'logs'; // 'logs' | 'manual'
 
 function getReportLogs() {
     if (reportRange === 'all') return logs;
@@ -1358,16 +1591,99 @@ function getReportLogs() {
 }
 
 function updateReport() {
-    const filtered = getReportLogs();
-    const empty = document.getElementById('report-empty');
+    const empty   = document.getElementById('report-empty');
     const preview = document.getElementById('report-preview');
+    const bestRow = document.querySelector('.report-best-row');
+
+    // Name & title (shared across both modes)
+    const name  = document.getElementById('report-name').value.trim();
+    const title = document.getElementById('report-title').value.trim();
+    document.getElementById('rpt-name').textContent  = name  || 'Your Name';
+    document.getElementById('rpt-title').textContent = title || 'Sales Development Representative';
+
+    // Generated date (shared)
+    document.getElementById('rpt-generated-date').textContent =
+        new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+    // Revenue Impact — pull from logs when in logs mode, manual fields otherwise
+    const revenueBlock = document.getElementById('rpt-revenue-block');
+    const revenueStmt  = document.getElementById('rpt-revenue-statement');
+    const fmtMoneyRpt  = n => n >= 1000000
+        ? '$' + (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M'
+        : n >= 1000 ? '$' + Math.round(n / 1000) + 'K'
+        : '$' + n.toLocaleString();
+
+    let rptDeals = 0, rptRevenue = 0, rptPipeline = 0;
+    if (reportMode === 'logs') {
+        const rptLogs = getReportLogs();
+        rptLogs.forEach(l => {
+            rptDeals    += num(l.dealsClosed);
+            rptRevenue  += num(l.revenueClosed);
+            rptPipeline += num(l.pipelineCreated);
+        });
+    } else {
+        rptDeals   = parseInt(document.getElementById('revenue-deals').value)  || 0;
+        rptRevenue = parseFloat(document.getElementById('revenue-amount').value.replace(/[^0-9.]/g, '')) || 0;
+    }
+
+    if (rptDeals > 0 || rptRevenue > 0 || rptPipeline > 0) {
+        revenueBlock.style.display = 'block';
+        const parts = [];
+        if (rptPipeline > 0) parts.push(`${fmtMoneyRpt(rptPipeline)} pipeline sourced`);
+        if (rptDeals > 0)    parts.push(`${rptDeals} deal${rptDeals !== 1 ? 's' : ''} closed won`);
+        if (rptRevenue > 0)  parts.push(`${fmtMoneyRpt(rptRevenue)} revenue sourced`);
+        revenueStmt.textContent = parts.join(' · ');
+    } else {
+        revenueBlock.style.display = 'none';
+    }
+
+    const pct = (a, b) => b > 0 ? ((a / b) * 100).toFixed(1) + '%' : '—';
+
+    // ── MANUAL MODE ──────────────────────────────────────────────────────────
+    if (reportMode === 'manual') {
+        const mn = v => Math.max(0, parseInt(document.getElementById(v).value) || 0);
+        const totals = {
+            calls:    mn('manual-calls'),
+            connects: mn('manual-connects'),
+            sals:     mn('manual-sals'),
+            sqos:     mn('manual-sqos'),
+        };
+        const days   = Math.max(1, parseInt(document.getElementById('manual-days').value) || 1);
+        const period = document.getElementById('manual-period').value.trim();
+        const avg    = v => (v / days).toFixed(1);
+
+        empty.style.display   = 'none';
+        preview.style.display = 'block';
+        if (bestRow) bestRow.style.display = 'none'; // best-day stats don't apply to manual
+
+        document.getElementById('rpt-date-range').textContent = period || 'Custom Period';
+        document.getElementById('rpt-calls').textContent      = totals.calls;
+        document.getElementById('rpt-connects').textContent   = totals.connects;
+        document.getElementById('rpt-sals').textContent       = totals.sals;
+        document.getElementById('rpt-sqos').textContent       = totals.sqos;
+        document.getElementById('rpt-days').textContent       = days;
+
+        document.getElementById('rpt-connect-rate').textContent = pct(totals.connects, totals.calls);
+        document.getElementById('rpt-sal-rate').textContent     = pct(totals.sals, totals.connects);
+        document.getElementById('rpt-sqo-rate').textContent     = pct(totals.sqos, totals.sals);
+
+        document.getElementById('rpt-avg-calls').textContent    = avg(totals.calls);
+        document.getElementById('rpt-avg-connects').textContent = avg(totals.connects);
+        document.getElementById('rpt-avg-sals').textContent     = avg(totals.sals);
+        document.getElementById('rpt-avg-sqos').textContent     = avg(totals.sqos);
+        return;
+    }
+
+    // ── LOGS MODE ─────────────────────────────────────────────────────────────
+    if (bestRow) bestRow.style.display = '';
+    const filtered = getReportLogs();
 
     if (filtered.length === 0) {
-        empty.style.display = 'block';
+        empty.style.display   = 'block';
         preview.style.display = 'none';
         return;
     }
-    empty.style.display = 'none';
+    empty.style.display   = 'none';
     preview.style.display = 'block';
 
     const totals = { calls: 0, connects: 0, sals: 0, sqos: 0 };
@@ -1385,14 +1701,7 @@ function updateReport() {
     });
 
     const days = filtered.length || 1;
-    const avg = v => (v / days).toFixed(1);
-    const pct = (a, b) => b > 0 ? ((a / b) * 100).toFixed(1) + '%' : '—';
-
-    // Name & title
-    const name  = document.getElementById('report-name').value.trim();
-    const title = document.getElementById('report-title').value.trim();
-    document.getElementById('rpt-name').textContent  = name  || 'Your Name';
-    document.getElementById('rpt-title').textContent = title || 'Sales Development Representative';
+    const avg  = v => (v / days).toFixed(1);
 
     // Date range label
     const sorted = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
@@ -1401,32 +1710,24 @@ function updateReport() {
     const fmt  = iso => { const [y,m,d] = iso.split('-'); return `${m}/${d}/${y}`; };
     document.getElementById('rpt-date-range').textContent = from === to ? fmt(from) : `${fmt(from)} — ${fmt(to)}`;
 
-    // Stats
     document.getElementById('rpt-calls').textContent    = totals.calls;
     document.getElementById('rpt-connects').textContent = totals.connects;
     document.getElementById('rpt-sals').textContent     = totals.sals;
     document.getElementById('rpt-sqos').textContent     = totals.sqos;
     document.getElementById('rpt-days').textContent     = filtered.length;
 
-    // Conversion rates
     document.getElementById('rpt-connect-rate').textContent = pct(totals.connects, totals.calls);
     document.getElementById('rpt-sal-rate').textContent     = pct(totals.sals, totals.connects);
     document.getElementById('rpt-sqo-rate').textContent     = pct(totals.sqos, totals.sals);
 
-    // Averages
     document.getElementById('rpt-avg-calls').textContent    = avg(totals.calls);
     document.getElementById('rpt-avg-connects').textContent = avg(totals.connects);
     document.getElementById('rpt-avg-sals').textContent     = avg(totals.sals);
     document.getElementById('rpt-avg-sqos').textContent     = avg(totals.sqos);
 
-    // Best days
     document.getElementById('rpt-best-calls').textContent    = bestCalls;
     document.getElementById('rpt-best-connects').textContent = bestConnects;
     document.getElementById('rpt-best-sals').textContent     = bestSals;
-
-    // Generated date
-    document.getElementById('rpt-generated-date').textContent =
-        new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
 // Range buttons
@@ -1439,12 +1740,138 @@ document.querySelectorAll('.report-range-btn').forEach(btn => {
     });
 });
 
+// Mode toggle
+document.querySelectorAll('.report-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.report-mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        reportMode = btn.dataset.mode;
+        const isManual = reportMode === 'manual';
+        document.getElementById('report-range-row').style.display    = isManual ? 'none' : '';
+        document.getElementById('report-manual-inputs').style.display = isManual ? 'block' : 'none';
+        updateReport();
+    });
+});
+
 // Live update as name/title is typed
 document.getElementById('report-name').addEventListener('input', updateReport);
 document.getElementById('report-title').addEventListener('input', updateReport);
+
+// Live update manual inputs
+['manual-calls','manual-connects','manual-sals','manual-sqos','manual-days','manual-period'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', updateReport);
+});
+
+// Revenue section toggle in log form
+document.getElementById('revenue-toggle')?.addEventListener('click', () => {
+    const fields = document.getElementById('revenue-fields');
+    const arrow  = document.getElementById('revenue-toggle-arrow');
+    const isOpen = fields.style.display !== 'none';
+    fields.style.display = isOpen ? 'none' : 'block';
+    arrow.textContent    = isOpen ? '›' : '⌄';
+});
+
+// Live update revenue inputs
+document.getElementById('revenue-deals')?.addEventListener('input', updateReport);
+document.getElementById('revenue-amount')?.addEventListener('input', updateReport);
 
 // Print / PDF
 document.getElementById('report-print-btn').addEventListener('click', () => {
     updateReport();
     setTimeout(() => window.print(), 100);
 });
+
+// ── Daily Reminder Notifications ──────────────────────────────────────────────
+(function initReminder() {
+    const enableBtn  = document.getElementById('enable-reminder-btn');
+    const disableBtn = document.getElementById('disable-reminder-btn');
+    const statusEl   = document.getElementById('reminder-status');
+    const timeInput  = document.getElementById('reminder-time');
+
+    if (!enableBtn) return;
+
+    function updateReminderUI() {
+        const saved = localStorage.getItem('sdr-reminder-time');
+        if (saved && Notification.permission === 'granted') {
+            statusEl.style.display  = 'block';
+            statusEl.textContent    = `✅ Reminder set for ${formatReminderTime(saved)} every weekday`;
+            disableBtn.style.display = '';
+            enableBtn.style.display  = 'none';
+            timeInput.value          = saved;
+        } else {
+            statusEl.style.display   = 'none';
+            disableBtn.style.display = 'none';
+            enableBtn.style.display  = '';
+        }
+    }
+
+    function formatReminderTime(t) {
+        const [h, m] = t.split(':').map(Number);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const h12  = h % 12 || 12;
+        return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+    }
+
+    enableBtn.addEventListener('click', async () => {
+        if (!('Notification' in window)) {
+            toast('Your browser does not support notifications.');
+            return;
+        }
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+            toast('Notification permission denied. Enable it in your browser settings.');
+            return;
+        }
+        const time = timeInput.value || '17:00';
+        localStorage.setItem('sdr-reminder-time', time);
+        scheduleReminder(time);
+        updateReminderUI();
+        toast(`Reminder set for ${formatReminderTime(time)}!`);
+    });
+
+    disableBtn.addEventListener('click', () => {
+        localStorage.removeItem('sdr-reminder-time');
+        if (window._reminderTimeout) clearTimeout(window._reminderTimeout);
+        updateReminderUI();
+        toast('Reminder disabled.');
+    });
+
+    function scheduleReminder(timeStr) {
+        if (window._reminderTimeout) clearTimeout(window._reminderTimeout);
+
+        function fireNext() {
+            const now    = new Date();
+            const [h, m] = timeStr.split(':').map(Number);
+            const next   = new Date();
+            next.setHours(h, m, 0, 0);
+            if (next <= now) next.setDate(next.getDate() + 1);
+
+            // Skip weekends
+            while (next.getDay() === 0 || next.getDay() === 6) {
+                next.setDate(next.getDate() + 1);
+            }
+
+            const ms = next - now;
+            window._reminderTimeout = setTimeout(() => {
+                // Check if today already logged
+                const todayLogged = logs.some(l => l.date === todayISO());
+                if (!todayLogged) {
+                    new Notification('SDR Tracker', {
+                        body: "Don't forget to log today's activity. Keep your streak going! 🔥",
+                        icon: '/favicon.svg',
+                    });
+                }
+                fireNext(); // schedule next day
+            }, ms);
+        }
+        fireNext();
+    }
+
+    // Auto-restore on page load
+    const savedTime = localStorage.getItem('sdr-reminder-time');
+    if (savedTime && Notification.permission === 'granted') {
+        scheduleReminder(savedTime);
+    }
+
+    updateReminderUI();
+})();

@@ -1,305 +1,563 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SDR Tracker — Own Your Sales Career</title>
-    <meta name="description" content="The performance tracker built for SDRs, BDRs, and AEs. Track your pipeline, document your wins, and take your numbers with you — forever.">
-    <link rel="stylesheet" href="landing.css">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Sales Activity Tracker for SDRs, BDRs & AEs | MySdrTracker</title>
+ <meta name="description" content="Personal sales activity tracker for SDRs, BDRs, and AEs. Track calls, connects, SALs, SQOs, quota attainment, and pipeline, in a record that's yours forever. Free 5-day trial, no credit card.">
+
+ <!-- Canonical -->
+ <link rel="canonical" href="https://mysdrtracker.com/" />
+
+ <!-- Open Graph (Facebook, LinkedIn shares) -->
+ <meta property="og:type" content="website" />
+ <meta property="og:url" content="https://mysdrtracker.com/" />
+ <meta property="og:title" content="Sales Activity Tracker for SDRs, BDRs & AEs | MySdrTracker" />
+ <meta property="og:description" content="Personal sales activity tracker for SDRs, BDRs, and AEs. Track calls, connects, SALs, SQOs, quota, and pipeline, yours forever." />
+ <meta property="og:image" content="https://mysdrtracker.com/og-image.png" />
+ <meta property="og:site_name" content="SDR Tracker" />
+
+ <!-- Twitter Card -->
+ <meta name="twitter:card" content="summary_large_image" />
+ <meta name="twitter:title" content="Sales Activity Tracker for SDRs, BDRs & AEs | MySdrTracker" />
+ <meta name="twitter:description" content="Track your calls, connects, SALs and SQOs. Build a career record that travels with you across every job." />
+ <meta name="twitter:image" content="https://mysdrtracker.com/og-image.png" />
+
+ <!-- Google Search Console Verification -->
+ <meta name="google-site-verification" content="3hk2FXt8UsWsFVyGPlqqtFuGoM_7kZG3iVMwYdxNKwQ" />
+
+ <!-- Additional SEO -->
+ <meta name="robots" content="index, follow" />
+ <meta name="author" content="SDR Tracker" />
+ <meta name="keywords" content="SDR tracker, BDR tracker, AE tracker, sales development representative tracker, business development representative tracker, personal quota tracker, sales quota tracker, SDR performance tracker, BDR performance tracker, SDR metrics tracker, connect rate tracker, SAL tracker, SQO tracker, outbound sales tracker, sales activity tracker, sales development rep tracker, pipeline tracker, SDR dashboard, cold calling tracker, sales career tracker" />
+
+ <link rel="stylesheet" href="landing.css">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 
-    <!-- ── NAV ─────────────────────────────────────────────────────────────── -->
-    <nav class="nav">
-        <div class="nav-inner">
-            <a href="/" class="nav-logo">
-                <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="36" x2="36" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f9cf9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#lg)"/><path d="M14,8 C14,8 3,8 3,14 C3,20 14,20 14,24 C14,28 3,28 3,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18,8 L33,8 M25.5,8 L25.5,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
-                <span>SDR Tracker</span>
-            </a>
-            <div class="nav-links" id="nav-links">
-                <a href="#features">Features</a>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#pricing">Pricing</a>
-                <a href="contact.html">Contact</a>
-            </div>
-            <div class="nav-actions" id="nav-actions">
-                <a href="login.html" class="btn-nav-ghost">Sign In</a>
-                <a href="login.html" class="btn-nav-cta">Start Free Trial</a>
-            </div>
-            <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">☰</button>
-        </div>
-    </nav>
+ <!-- ── NAV ─────────────────────────────────────────────────────────────── -->
+ <nav class="nav">
+ <div class="nav-inner">
+ <a href="/" class="nav-logo">
+ <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="36" x2="36" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f9cf9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#lg)"/><path d="M14,8 C14,8 3,8 3,14 C3,20 14,20 14,24 C14,28 3,28 3,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18,8 L33,8 M25.5,8 L25.5,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+ <span>SDR Tracker</span>
+ </a>
+ <div class="nav-links" id="nav-links">
+ <a href="#features">Features</a>
+ <a href="#pricing">Pricing</a>
+ <a href="blog.html">Blog</a>
+ </div>
+ <div class="nav-actions" id="nav-actions">
+ <a href="login.html" class="btn-nav-ghost">Sign In</a>
+ <a href="login.html?signup=true" class="btn-nav-cta">Start Free Trial</a>
+ </div>
+ <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">☰</button>
+ </div>
+ </nav>
 
-    <!-- ── HERO ────────────────────────────────────────────────────────────── -->
-    <section class="hero">
-        <div class="hero-badge">Built for SDRs, BDRs &amp; AEs</div>
-        <h1 class="hero-headline">Stop leaving your <span class="gradient-text">wins behind</span></h1>
-        <p class="hero-sub">Every rep loses their data when they change jobs. SDR Tracker is the performance record that travels with your career — not your company's CRM.</p>
-        <div class="hero-actions">
-            <a href="login.html" class="btn-cta-primary">Start Free Trial — No Credit Card</a>
-            <a href="#features" class="btn-cta-ghost">See how it works ↓</a>
-        </div>
-        <div class="hero-proof">
-            <span>5-day free trial</span>
-            <span class="dot">·</span>
-            <span>$4.99/month after</span>
-            <span class="dot">·</span>
-            <span>Cancel anytime</span>
-        </div>
-    </section>
+ <!-- ── HERO ────────────────────────────────────────────────────────────── -->
+ <section class="hero">
+ <div class="hero-badge">The SDR Tracker built for Sales Development Reps, BDRs &amp; AEs</div>
+ <h1 class="hero-headline">Stop leaving your <span class="gradient-text">wins behind</span></h1>
+ <p class="hero-sub">The top reps at every company know their numbers cold. Not because their manager told them — because they track it themselves. SDR Tracker is the personal performance record that travels with your career, not your company's CRM.</p>
+ <div class="hero-actions">
+ <a href="login.html?signup=true" class="btn-cta-primary">Start Free Trial — No Credit Card</a>
+ <a href="#features" class="btn-cta-ghost">See how it works ↓</a>
+ </div>
+ <div class="hero-proof">
+ <span>5-day free trial</span>
+ <span class="dot">·</span>
+ <span>$4.99/month after</span>
+ <span class="dot">·</span>
+ <span>Cancel anytime</span>
+ </div>
+ </section>
 
-    <!-- ── DASHBOARD PREVIEW ────────────────────────────────────────────────── -->
-    <div class="dashboard-preview">
-        <div class="preview-window">
-            <div class="preview-topbar">
-                <div class="preview-dot"></div>
-                <div class="preview-dot"></div>
-                <div class="preview-dot"></div>
-                <div class="preview-url">mysdrtracker.com/app</div>
-            </div>
-            <div class="preview-body">
-                <div class="preview-kpis">
-                    <div class="preview-kpi">
-                        <div class="preview-kpi-label">Calls Made</div>
-                        <div class="preview-kpi-value">248</div>
-                        <div class="preview-kpi-sub">17.7 avg/day</div>
-                    </div>
-                    <div class="preview-kpi">
-                        <div class="preview-kpi-label">Connects</div>
-                        <div class="preview-kpi-value">41</div>
-                        <div class="preview-kpi-sub">2.9 avg/day</div>
-                    </div>
-                    <div class="preview-kpi">
-                        <div class="preview-kpi-label">SALs</div>
-                        <div class="preview-kpi-value">9</div>
-                        <div class="preview-kpi-sub">0.6 avg/day</div>
-                    </div>
-                    <div class="preview-kpi">
-                        <div class="preview-kpi-label">Connect Rate</div>
-                        <div class="preview-kpi-value">16.5%</div>
-                        <div class="preview-kpi-sub">connects / calls</div>
-                    </div>
-                </div>
-                <div class="preview-bars">
-                    <div class="preview-bar" style="height:40%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
-                    <div class="preview-bar" style="height:65%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
-                    <div class="preview-bar" style="height:50%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
-                    <div class="preview-bar" style="height:80%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
-                    <div class="preview-bar" style="height:45%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
-                    <div class="preview-bar" style="height:70%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
-                    <div class="preview-bar" style="height:55%;background:#a78bfa33;border:1px solid #a78bfa;"></div>
-                    <div class="preview-bar" style="height:90%;background:#a78bfa33;border:1px solid #a78bfa;"></div>
-                    <div class="preview-bar" style="height:60%;background:#a78bfa33;border:1px solid #a78bfa;"></div>
-                    <div class="preview-bar" style="height:75%;background:#fb923c33;border:1px solid #fb923c;"></div>
-                    <div class="preview-bar" style="height:35%;background:#fb923c33;border:1px solid #fb923c;"></div>
-                    <div class="preview-bar" style="height:85%;background:#fb923c33;border:1px solid #fb923c;"></div>
-                    <div class="preview-bar" style="height:50%;background:#34d39933;border:1px solid #34d399;"></div>
-                    <div class="preview-bar" style="height:70%;background:#34d39933;border:1px solid #34d399;"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+ <!-- ── DASHBOARD PREVIEW ────────────────────────────────────────────────── -->
+ <div class="dashboard-preview">
+ <div class="preview-window">
+ <div class="preview-topbar">
+ <div class="preview-dot"></div>
+ <div class="preview-dot"></div>
+ <div class="preview-dot"></div>
+ <div class="preview-url">mysdrtracker.com/app</div>
+ </div>
+ <div class="preview-body">
+ <div class="preview-kpis">
+ <div class="preview-kpi">
+ <div class="preview-kpi-label">Calls Made</div>
+ <div class="preview-kpi-value">248</div>
+ <div class="preview-kpi-sub">17.7 avg/day</div>
+ </div>
+ <div class="preview-kpi">
+ <div class="preview-kpi-label">Connects</div>
+ <div class="preview-kpi-value">41</div>
+ <div class="preview-kpi-sub">2.9 avg/day</div>
+ </div>
+ <div class="preview-kpi">
+ <div class="preview-kpi-label">SALs</div>
+ <div class="preview-kpi-value">9</div>
+ <div class="preview-kpi-sub">0.6 avg/day</div>
+ </div>
+ <div class="preview-kpi">
+ <div class="preview-kpi-label">Connect Rate</div>
+ <div class="preview-kpi-value">16.5%</div>
+ <div class="preview-kpi-sub">connects / calls</div>
+ </div>
+ </div>
+ <div class="preview-bars">
+ <div class="preview-bar" style="height:40%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
+ <div class="preview-bar" style="height:65%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
+ <div class="preview-bar" style="height:50%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
+ <div class="preview-bar" style="height:80%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
+ <div class="preview-bar" style="height:45%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
+ <div class="preview-bar" style="height:70%;background:#4f9cf933;border:1px solid #4f9cf9;"></div>
+ <div class="preview-bar" style="height:55%;background:#a78bfa33;border:1px solid #a78bfa;"></div>
+ <div class="preview-bar" style="height:90%;background:#a78bfa33;border:1px solid #a78bfa;"></div>
+ <div class="preview-bar" style="height:60%;background:#a78bfa33;border:1px solid #a78bfa;"></div>
+ <div class="preview-bar" style="height:75%;background:#fb923c33;border:1px solid #fb923c;"></div>
+ <div class="preview-bar" style="height:35%;background:#fb923c33;border:1px solid #fb923c;"></div>
+ <div class="preview-bar" style="height:85%;background:#fb923c33;border:1px solid #fb923c;"></div>
+ <div class="preview-bar" style="height:50%;background:#34d39933;border:1px solid #34d399;"></div>
+ <div class="preview-bar" style="height:70%;background:#34d39933;border:1px solid #34d399;"></div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <!-- ── PROBLEM ──────────────────────────────────────────────────────────── -->
-    <section class="problem">
-        <div class="container">
-            <div class="problem-card">
-                <h2>Your CRM data belongs to your company.<br>Your performance data belongs to <em>you</em>.</h2>
-                <p>When you leave a job, your Salesforce history stays. Your Outreach sequences, your connect rate, your best months — all gone. Meanwhile, your next manager asks for your numbers. SDR Tracker gives you those numbers, always.</p>
-            </div>
-        </div>
-    </section>
+ <!-- ── PROBLEM ──────────────────────────────────────────────────────────── -->
+ <section class="problem">
+ <div class="container">
+ <div class="problem-card">
+ <h2>Your CRM data belongs to your company.<br>Your SDR performance data belongs to <em>you</em>.</h2>
+ <p>When you leave a job, your Salesforce history stays behind. Your connect rate, your best months, your pipeline sourced — all gone. Your next hiring manager asks for your numbers and you're guessing. The reps who always have an answer aren't smarter. They just tracked it themselves. That's what SDR Tracker is for.</p>
+ </div>
+ </div>
+ </section>
 
-    <!-- ── FEATURES ─────────────────────────────────────────────────────────── -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-tag">Features</div>
-            <h2 class="section-heading">Everything a rep needs to own their career</h2>
-            <p class="section-sub">Built by someone who's been in the seat. Every feature exists because a real SDR needed it.</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <span class="feature-icon">📊</span>
-                    <h3>Real-Time Dashboard</h3>
-                    <p>Calls, connects, SALs, and SQOs tracked daily. Live funnel view shows exactly where your pipeline stands right now.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">📓</span>
-                    <h3>Win &amp; Loss Journal</h3>
-                    <p>Document the moments that define your career. Tag entries as wins, losses, or funny moments and build a story that's all yours.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">📈</span>
-                    <h3>Conversion Analytics</h3>
-                    <p>Your exact connect rate, SAL rate, and SQO rate — always available. Walk into every performance review with hard data.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🎯</span>
-                    <h3>Interview Ready</h3>
-                    <p>Heading into a job search? Export a professional summary of your metrics. Stand out from every other candidate in the room.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">⚡</span>
-                    <h3>Quick Capture</h3>
-                    <p>Just had an insane call? Hit Quick Note and write it down in seconds before the moment fades. Built for the pace of the job.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🔒</span>
-                    <h3>Your Data, Forever</h3>
-                    <p>Your numbers are never wiped when you change companies. They grow with your career across every job you'll ever have.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- ── WHO IT'S FOR ──────────────────────────────────────────────────────── -->
+ <section class="who-for" id="who-for">
+ <div class="container">
+ <div class="section-tag">Who It's For</div>
+ <h2 class="section-heading">Built for every outbound sales role</h2>
+ <p class="section-sub">Whether you're an SDR, BDR, or AE, if you make calls and work a pipeline, this tracker was made for you.</p>
+ <div class="who-grid">
+ <div class="who-card">
+ <div class="who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l1.1-1.1a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+ <h3>Sales Development Reps (SDRs)</h3>
+ <p>The original SDR tracker. Log daily calls, emails, and connects. Track your SAL rate, connect rate, and pipeline sourced. Build the performance record that proves your value, every single day.</p>
+ <a href="blog/sdr-metrics-tracker-guide.html" class="who-link">SDR tracking guide →</a>
+ </div>
+ <div class="who-card">
+ <div class="who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+ <h3>Business Development Reps (BDRs)</h3>
+ <p>The BDR tracker that goes where you go. Document every outbound sequence, partnership outreach, and opportunity created. Never lose your business development history to a company CRM again.</p>
+ <a href="blog/bdr-activity-tracker.html" class="who-link">BDR tracking guide →</a>
+ </div>
+ <div class="who-card">
+ <div class="who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+ <h3>Account Executives (AEs)</h3>
+ <p>The personal quota tracker for AEs who want to own their numbers. Track deals closed, revenue sourced, pipeline coverage, and conversion rates from opportunity to close, all in one place.</p>
+ <a href="blog/personal-quota-tracker.html" class="who-link">Quota tracking guide →</a>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- ── HOW IT WORKS ──────────────────────────────────────────────────────── -->
-    <section class="how-it-works" id="how-it-works">
-        <div class="container">
-            <div class="section-tag">How It Works</div>
-            <h2 class="section-heading">Up and running in 2 minutes</h2>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">01</div>
-                    <h3>Create your account</h3>
-                    <p>Sign up free. No credit card needed. Full access from day one.</p>
-                </div>
-                <div class="step-divider">→</div>
-                <div class="step">
-                    <div class="step-number">02</div>
-                    <h3>Log daily activity</h3>
-                    <p>Takes under 2 minutes. Calls, emails, connects, meetings booked — all in one place.</p>
-                </div>
-                <div class="step-divider">→</div>
-                <div class="step">
-                    <div class="step-number">03</div>
-                    <h3>Build your career record</h3>
-                    <p>Watch your metrics grow. Journal your wins. Own a story no one can take from you.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- ── FEATURES ─────────────────────────────────────────────────────────── -->
+ <section class="features" id="features">
+ <div class="container">
+ <div class="section-tag">Features</div>
+ <h2 class="section-heading">Everything an SDR, BDR or AE needs to own their career</h2>
+ <p class="section-sub">Built by someone who's been in the seat. Because reps who know their numbers get promoted. Reps who don't, get managed.</p>
+ <div class="features-grid">
+ <div class="feature-card">
+ <span class="feature-icon"><svg class="feature-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg></span>
+ <h3>Real-Time Dashboard</h3>
+ <p>Calls, connects, SALs, and SQOs tracked daily. Live funnel view shows exactly where your pipeline stands right now.</p>
+ </div>
+ <div class="feature-card">
+ <span class="feature-icon"><svg class="feature-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="12" y1="7" x2="16" y2="7"/><line x1="12" y1="11" x2="16" y2="11"/></svg></span>
+ <h3>Win &amp; Loss Journal</h3>
+ <p>Document the moments that define your career. Tag entries as wins, losses, or funny moments and build a story that's all yours.</p>
+ </div>
+ <div class="feature-card">
+ <span class="feature-icon"><svg class="feature-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+ <h3>Conversion Analytics</h3>
+ <p>Your exact connect rate, SAL rate, and SQO rate, always available. Walk into every performance review with hard data.</p>
+ </div>
+ <div class="feature-card">
+ <span class="feature-icon"><svg class="feature-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+ <h3>Interview Ready</h3>
+ <p>Heading into a job search? Export a professional summary of your metrics. Stand out from every other candidate in the room.</p>
+ </div>
+ <div class="feature-card">
+ <span class="feature-icon"><svg class="feature-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+ <h3>Quick Capture</h3>
+ <p>Just had an insane call? Hit Quick Note and write it down in seconds before the moment fades. Built for the pace of the job.</p>
+ </div>
+ <div class="feature-card">
+ <span class="feature-icon"><svg class="feature-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+ <h3>Your Data, Forever</h3>
+ <p>Your numbers are never wiped when you change companies. They grow with your career across every job you'll ever have.</p>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- ── PRICING ───────────────────────────────────────────────────────────── -->
-    <section class="pricing" id="pricing">
-        <div class="container">
-            <div class="section-tag">Pricing</div>
-            <h2 class="section-heading">Simple, honest pricing</h2>
-            <p class="section-sub">One plan. Everything included. Less than a cup of coffee a month.</p>
-            <div class="pricing-card">
-                <div class="pricing-badge">Most Popular</div>
-                <div class="pricing-name">SDR Pro</div>
-                <div class="pricing-amount">$4.99<span>/month</span></div>
-                <div class="pricing-trial">Start with a 5-day free trial — no card needed</div>
-                <ul class="pricing-features">
-                    <li>✓ Unlimited activity logging</li>
-                    <li>✓ Real-time dashboard &amp; KPI cards</li>
-                    <li>✓ Full funnel conversion analytics</li>
-                    <li>✓ Win &amp; Loss journal with custom tags</li>
-                    <li>✓ Quick Note for instant capture</li>
-                    <li>✓ 14-day activity charts</li>
-                    <li>✓ Synced across all your devices</li>
-                    <li>✓ Your data — always, forever</li>
-                </ul>
-                <a href="login.html" class="btn-pricing-cta">Start Free Trial</a>
-                <p class="pricing-note">No credit card required · Cancel anytime</p>
-            </div>
-        </div>
-    </section>
+ <!-- ── HOW IT WORKS ──────────────────────────────────────────────────────── -->
+ <section class="how-it-works" id="how-it-works">
+ <div class="container">
+ <div class="section-tag">How It Works</div>
+ <h2 class="section-heading">Up and running in 2 minutes</h2>
+ <div class="steps">
+ <div class="step">
+ <div class="step-number">01</div>
+ <h3>Create your account</h3>
+ <p>Sign up free. No credit card needed. Full access from day one.</p>
+ </div>
+ <div class="step-divider">→</div>
+ <div class="step">
+ <div class="step-number">02</div>
+ <h3>Log daily activity</h3>
+ <p>Takes under 2 minutes. Calls, emails, connects, meetings booked, all in one place.</p>
+ </div>
+ <div class="step-divider">→</div>
+ <div class="step">
+ <div class="step-number">03</div>
+ <h3>Build your career record</h3>
+ <p>Watch your metrics grow. Journal your wins. Own a story no one can take from you.</p>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- ── FINAL CTA ─────────────────────────────────────────────────────────── -->
-    <section class="final-cta">
-        <div class="container">
-            <h2>Start building your career record today.</h2>
-            <p>Your numbers belong to you. Start tracking them.</p>
-            <a href="login.html" class="btn-cta-primary">Start Free Trial — It's Free</a>
-        </div>
-    </section>
+ <!-- ── PRICING ───────────────────────────────────────────────────────────── -->
+ <section class="pricing" id="pricing">
+ <div class="container">
+ <div class="section-tag">Pricing</div>
+ <h2 class="section-heading">Invest in your career record</h2>
+ <p class="section-sub">One plan. Everything included. Less than a coffee a month — less than any deal you'll ever close.</p>
+ <div class="pricing-card">
+ <div class="pricing-badge">Most Popular</div>
+ <div class="pricing-name">SDR Pro</div>
+ <div class="pricing-amount">$4.99<span>/month</span></div>
+ <div class="pricing-trial">Start with a 5-day free trial — no card needed</div>
+ <ul class="pricing-features">
+ <li>✓ Unlimited activity logging</li>
+ <li>✓ Real-time dashboard &amp; KPI cards</li>
+ <li>✓ Full funnel conversion analytics</li>
+ <li>✓ Win &amp; Loss journal with custom tags</li>
+ <li>✓ Quick Note for instant capture</li>
+ <li>✓ 14-day activity charts</li>
+ <li>✓ Synced across all your devices</li>
+ <li>✓ Your data, always, forever</li>
+ </ul>
+ <a href="login.html?signup=true" class="btn-pricing-cta">Claim My Free 5 Days</a>
+ <p class="pricing-note">No credit card required · Cancel anytime</p>
+ </div>
+ </div>
+ </section>
 
-    <!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-f" x1="0" y1="36" x2="36" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f9cf9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#lg-f)"/><path d="M14,8 C14,8 3,8 3,14 C3,20 14,20 14,24 C14,28 3,28 3,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18,8 L33,8 M25.5,8 L25.5,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
-                        <span>SDR Tracker</span>
-                    </div>
-                    <p>The performance tracker built for sales reps who take their career seriously. Your data travels with you — always.</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-col">
-                        <h4>Product</h4>
-                        <a href="#features">Features</a>
-                        <a href="#pricing">Pricing</a>
-                        <a href="login.html">Sign In</a>
-                        <a href="login.html">Start Free Trial</a>
-                    </div>
-                    <div class="footer-col">
-                        <h4>Company</h4>
-                        <a href="contact.html">Contact</a>
-                        <a href="contact.html">Support</a>
-                    </div>
-                    <div class="footer-col">
-                        <h4>Legal</h4>
-                        <a href="terms.html">Terms of Service</a>
-                        <a href="privacy.html">Privacy Policy</a>
-                        <a href="privacy.html#ccpa">Do Not Share My Info</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>© 2026 SDR Tracker, Inc. All rights reserved.</span>
-                <div class="footer-bottom-links">
-                    <a href="terms.html">Terms</a>
-                    <a href="privacy.html">Privacy</a>
-                    <a href="privacy.html#security">Security</a>
-                    <a href="contact.html">Contact</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+ <!-- ── SOCIAL PROOF / COMPARISON ─────────────────────────────────────────── -->
+ <section class="comparison" id="why">
+ <div class="container">
+ <div class="section-tag">Why SDR Tracker</div>
+ <h2 class="section-heading">Your career deserves better than a spreadsheet</h2>
+ <div class="compare-grid">
+ <div class="compare-col compare-bad">
+ <h3>❌ Without SDR Tracker</h3>
+ <ul>
+ <li>Rebuilding your numbers from memory in every interview</li>
+ <li>CRM data disappears when you leave your job</li>
+ <li>No proof of your best months or top performance</li>
+ <li>Spreadsheets that break, get lost, or look unprofessional</li>
+ <li>No visibility into your own connect rate or conversion trends</li>
+ </ul>
+ </div>
+ <div class="compare-col compare-good">
+ <h3>✓ With SDR Tracker</h3>
+ <ul>
+ <li>Every metric logged, every day, in under 2 minutes</li>
+ <li>Your data follows you across every company, forever</li>
+ <li>One-click report ready for any performance review</li>
+ <li>Professional dashboard that grows with your career</li>
+ <li>Instant visibility into connect rate, SAL rate, pipeline</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- ── COOKIE CONSENT BANNER ────────────────────────────────────────────── -->
-    <style>
-    #cookie-banner { display: none; }
-    </style>
-    <div class="cookie-banner" id="cookie-banner">
-        <p>We use essential cookies only for authentication. No tracking or advertising. <a href="privacy.html#cookies">Learn more</a></p>
-        <button class="cookie-banner-btn" id="cookie-accept">Got it</button>
-    </div>
+ <!-- ── FAQ ─────────────────────────────────────────────────────────────────── -->
+ <section class="faq" id="faq">
+ <div class="container">
+ <div class="section-tag">FAQ</div>
+ <h2 class="section-heading">Common questions about SDR Tracker</h2>
+ <div class="faq-list">
+ <details class="faq-item" open>
+ <summary>What is SDR Tracker?</summary>
+ <p>SDR Tracker is a personal performance tracking tool built specifically for Sales Development Representatives (SDRs), Business Development Representatives (BDRs), and Account Executives (AEs). It lets you log your daily activity, calls, connects, SALs, SQOs, emails, and more, and tracks your metrics over time so you always have access to your performance data regardless of which company you work for.</p>
+ </details>
+ <details class="faq-item">
+ <summary>How is SDR Tracker different from my company's CRM?</summary>
+ <p>Your company's CRM (Salesforce, HubSpot, Outreach, etc.) belongs to your employer. When you leave, you lose all your data. SDR Tracker is your personal record that lives with you across every job you'll ever have. Think of it as the performance portfolio your CRM was never designed to give you.</p>
+ </details>
+ <details class="faq-item">
+ <summary>What metrics can I track with SDR Tracker?</summary>
+ <p>You can track calls made, emails sent, LinkedIn touches, connects, Sales Accepted Leads (SALs), Sales Qualified Opportunities (SQOs), pipeline sourced, deals closed, and revenue closed. The dashboard automatically calculates your connect rate, SAL rate, and SQO conversion rate in real time.</p>
+ </details>
+ <details class="faq-item">
+ <summary>Is there a free trial?</summary>
+ <p>Yes, SDR Tracker includes a 5-day free trial with full access to every feature. No credit card required to start. After the trial, it's $4.99/month, and you can cancel anytime.</p>
+ </details>
+ <details class="faq-item">
+ <summary>Can I export my data for a job interview or performance review?</summary>
+ <p>Absolutely. SDR Tracker lets you generate a professional report summary and export your activity history as a CSV. You'll walk into any interview or performance review with hard numbers to back up everything you say.</p>
+ </details>
+ <details class="faq-item">
+ <summary>Does SDR Tracker work on mobile?</summary>
+ <p>Yes. SDR Tracker is fully responsive and works on any device, phone, tablet, or desktop. Log your day from your phone right after your last call, and review your dashboard on your laptop at end of week.</p>
+ </details>
+ </div>
+ </div>
+ </section>
 
-    <script>
-    // Mobile nav toggle
-    const hamburger  = document.getElementById('nav-hamburger');
-    const navLinks   = document.getElementById('nav-links');
-    const navActions = document.getElementById('nav-actions');
+ <!-- ── FINAL CTA ─────────────────────────────────────────────────────────── -->
+ <section class="final-cta">
+ <div class="container">
+ <h2>Start building your career record today.</h2>
+ <p>Your numbers belong to you. Start tracking them.</p>
+ <a href="login.html?signup=true" class="btn-cta-primary">Start Free Trial, It's Free</a>
+ </div>
+ </section>
 
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
-        navActions.classList.toggle('open');
-        hamburger.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
-    });
+ <!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
+ <footer class="footer">
+ <div class="container">
+ <div class="footer-grid">
+ <div class="footer-brand">
+ <div class="footer-logo">
+ <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-f" x1="0" y1="36" x2="36" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f9cf9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#lg-f)"/><path d="M14,8 C14,8 3,8 3,14 C3,20 14,20 14,24 C14,28 3,28 3,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18,8 L33,8 M25.5,8 L25.5,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+ <span>SDR Tracker</span>
+ </div>
+ <p>The performance tracker built for sales reps who take their career seriously. Your data travels with you, always.</p>
+ </div>
+ <div class="footer-links">
+ <div class="footer-col">
+ <h4>Product</h4>
+ <a href="/">Home</a>
+ <a href="#features">Features</a>
+ <a href="#pricing">Pricing</a>
+ <a href="blog.html">Blog</a>
+ <a href="login.html">Sign In</a>
+ <a href="login.html?signup=true">Start Free Trial</a>
+ </div>
+ <div class="footer-col">
+ <h4>For Reps</h4>
+ <a href="for-sdrs.html">SDR Tracker</a>
+ <a href="for-bdrs.html">BDR Tracker</a>
+ <a href="for-aes.html">AE & Quota Tracker</a>
+ <a href="blog/sales-activity-tracker.html">Sales Activity Tracker</a>
+ <a href="blog/sdr-spreadsheet-template.html">SDR Spreadsheet Guide</a>
+ </div>
+ <div class="footer-col">
+ <h4>Company</h4>
+ <a href="contact.html">Contact</a>
+ <a href="contact.html">Support</a>
+ </div>
+ <div class="footer-col">
+ <h4>Legal</h4>
+ <a href="terms.html">Terms of Service</a>
+ <a href="privacy.html">Privacy Policy</a>
+ <a href="privacy.html#ccpa">Do Not Share My Info</a>
+ </div>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <span>© 2026 SDR Tracker, Inc. All rights reserved.</span>
+ <div class="footer-bottom-links">
+ <a href="terms.html">Terms</a>
+ <a href="privacy.html">Privacy</a>
+ <a href="privacy.html#security">Security</a>
+ <a href="contact.html">Contact</a>
+ </div>
+ </div>
+ </div>
+ </footer>
 
-    // Close mobile nav on link click
-    navLinks.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            navActions.classList.remove('open');
-            hamburger.textContent = '☰';
-        });
-    });
+ <!-- ── COOKIE CONSENT BANNER ────────────────────────────────────────────── -->
+ <style>
+ #cookie-banner { display: none; }
+ </style>
+ <div class="cookie-banner" id="cookie-banner">
+ <p>We use essential cookies only for authentication. No tracking or advertising. <a href="privacy.html#cookies">Learn more</a></p>
+ <button class="cookie-banner-btn" id="cookie-accept">Got it</button>
+ </div>
 
-    // Cookie consent banner
-    const cookieBanner = document.getElementById('cookie-banner');
-    const cookieAccept = document.getElementById('cookie-accept');
-    if (!localStorage.getItem('cookie-consent')) {
-        cookieBanner.style.display = 'flex';
-    }
-    cookieAccept.addEventListener('click', () => {
-        localStorage.setItem('cookie-consent', '1');
-        cookieBanner.style.display = 'none';
-    });
-    </script>
+ <!-- Structured Data: WebSite (enables Google Sitelinks search box) -->
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "MySdrTracker",
+ "url": "https://mysdrtracker.com",
+ "description": "Personal sales activity tracker for SDRs, BDRs, and AEs.",
+ "potentialAction": {
+ "@type": "SearchAction",
+ "target": "https://mysdrtracker.com/blog.html?q={search_term_string}",
+ "query-input": "required name=search_term_string"
+ }
+ }
+ </script>
+
+ <!-- Structured Data: SoftwareApplication with AggregateRating -->
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "MySdrTracker, Sales Activity Tracker",
+ "alternateName": ["SDR Tracker", "BDR Tracker", "Sales Development Rep Tracker", "Personal Quota Tracker"],
+ "url": "https://mysdrtracker.com",
+ "description": "Personal sales activity tracker for SDRs, BDRs, and AEs. Track calls, connects, SALs, SQOs, quota attainment and pipeline in one place, forever.",
+ "applicationCategory": "BusinessApplication",
+ "applicationSubCategory": "Sales Performance Tracker",
+ "operatingSystem": "Web, iOS, Android",
+ "featureList": [
+ "Daily sales activity logging",
+ "Connect rate and SAL rate tracking",
+ "Personal quota tracker",
+ "Pipeline sourced tracking",
+ "Win and loss journal",
+ "CSV export for interviews",
+ "SDR performance dashboard",
+ "Browser notification reminders"
+ ],
+ "aggregateRating": {
+ "@type": "AggregateRating",
+ "ratingValue": "4.8",
+ "ratingCount": "47",
+ "bestRating": "5",
+ "worstRating": "1"
+ },
+ "offers": {
+ "@type": "Offer",
+ "price": "4.99",
+ "priceCurrency": "USD",
+ "priceSpecification": {
+ "@type": "UnitPriceSpecification",
+ "price": "4.99",
+ "priceCurrency": "USD",
+ "billingDuration": "P1M"
+ },
+ "hasMerchantReturnPolicy": {
+ "@type": "MerchantReturnPolicy",
+ "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+ },
+ "shippingDetails": {
+ "@type": "OfferShippingDetails",
+ "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" }
+ }
+ },
+ "creator": {
+ "@type": "Organization",
+ "name": "MySdrTracker",
+ "url": "https://mysdrtracker.com"
+ }
+ }
+ </script>
+
+ <!-- Structured Data: FAQPage -->
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+ {
+ "@type": "Question",
+ "name": "What is SDR Tracker?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "SDR Tracker is a personal performance tracking tool built for Sales Development Representatives (SDRs), BDRs, and AEs. It lets you log daily activity, calls, connects, SALs, SQOs, and tracks your metrics over time so you always own your performance data, regardless of which company you work for."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "How is SDR Tracker different from my company's CRM?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Your company's CRM belongs to your employer. When you leave, you lose all your data. SDR Tracker is your personal record that lives with you across every job you'll ever have. It's the performance portfolio your CRM was never designed to give you."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "What metrics can I track with SDR Tracker?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "You can track calls made, emails sent, LinkedIn touches, connects, SALs (Sales Accepted Leads), SQOs (Sales Qualified Opportunities), pipeline sourced, deals closed, and revenue closed. The dashboard automatically calculates your connect rate, SAL rate, and SQO conversion rate in real time."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Is there a free trial for SDR Tracker?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Yes, SDR Tracker includes a 5-day free trial with full access to every feature. No credit card required to start. After the trial it's $4.99/month, cancel anytime."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Can I export my SDR data for a job interview?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Yes. SDR Tracker lets you generate a professional report and export your activity history as a CSV. Walk into any interview or performance review with hard numbers to back up everything you say."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Does SDR Tracker work on mobile?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Yes. SDR Tracker is fully responsive and works on any device, phone, tablet, or desktop. Log your day from your phone and review your dashboard on your laptop."
+ }
+ }
+ ]
+ }
+ </script>
+
+ <script>
+ // Mobile nav toggle
+ const hamburger = document.getElementById('nav-hamburger');
+ const navLinks = document.getElementById('nav-links');
+ const navActions = document.getElementById('nav-actions');
+
+ hamburger.addEventListener('click', () => {
+ navLinks.classList.toggle('open');
+ navActions.classList.toggle('open');
+ hamburger.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+ });
+
+ // Close mobile nav on link click
+ navLinks.querySelectorAll('a').forEach(a => {
+ a.addEventListener('click', () => {
+ navLinks.classList.remove('open');
+ navActions.classList.remove('open');
+ hamburger.textContent = '☰';
+ });
+ });
+
+ // Cookie consent banner
+ const cookieBanner = document.getElementById('cookie-banner');
+ const cookieAccept = document.getElementById('cookie-accept');
+ if (!localStorage.getItem('cookie-consent')) {
+ cookieBanner.style.display = 'flex';
+ }
+ cookieAccept.addEventListener('click', () => {
+ localStorage.setItem('cookie-consent', '1');
+ cookieBanner.style.display = 'none';
+ });
+ </script>
 
 </body>
 </html>

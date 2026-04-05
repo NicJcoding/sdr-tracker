@@ -43,7 +43,10 @@ service cloud.firestore {
           && request.resource.data.sqos is number
           && request.resource.data.calls >= 0
           && request.resource.data.connects >= 0
-          && request.resource.data.keys().size() <= 10;
+          && (!('pipelineCreated' in request.resource.data) || request.resource.data.pipelineCreated is number)
+          && (!('dealsClosed'     in request.resource.data) || request.resource.data.dealsClosed     is number)
+          && (!('revenueClosed'   in request.resource.data) || request.resource.data.revenueClosed   is number)
+          && request.resource.data.keys().size() <= 14;
 
         allow delete: if request.auth != null && request.auth.uid == userId;
       }

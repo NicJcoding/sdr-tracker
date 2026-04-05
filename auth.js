@@ -77,3 +77,19 @@ async function signOut() {
     await auth.signOut();
     window.location.href = 'login.html';
 }
+
+/**
+ * Sign in with Google popup. Creates user doc if first time.
+ */
+async function signInWithGoogle() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const cred = await auth.signInWithPopup(provider);
+    const user = cred.user;
+    // Create user doc if it doesn't exist yet
+    const existing = await getUserDoc(user.uid);
+    if (!existing) {
+        await createUserDoc(user.uid, user.email);
+    }
+    return user;
+}

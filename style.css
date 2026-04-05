@@ -538,6 +538,7 @@ input[type="number"],
 input[type="email"],
 input[type="password"],
 input[type="text"],
+input[type="time"],
 textarea {
     width: 100%;
     background: var(--surface2);
@@ -556,12 +557,19 @@ input[type="number"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus,
 input[type="text"]:focus,
+input[type="time"]:focus,
 textarea:focus {
     border-color: var(--accent);
 }
 
-input[type="number"]::-webkit-inner-spin-button {
-    opacity: 0.5;
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
 }
 
 textarea {
@@ -578,6 +586,64 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     display: flex;
     gap: 12px;
     margin-top: 28px;
+}
+
+/* ── Revenue section in log form ────────────────────────────────────────────── */
+.form-revenue-section {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.form-revenue-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface-2, var(--surface));
+    border: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-align: left;
+}
+
+.form-revenue-toggle:hover {
+    background: var(--surface-hover, var(--border));
+}
+
+.revenue-toggle-arrow {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1;
+}
+
+.form-revenue-fields {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.form-revenue-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+/* ── Money KPI card ─────────────────────────────────────────────────────────── */
+.kpi-value--money {
+    font-size: 22px;
+}
+
+/* ── History money column ───────────────────────────────────────────────────── */
+.td-money {
+    color: var(--green);
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 .btn-primary {
@@ -725,6 +791,58 @@ tbody tr:hover {
 .btn-icon.delete:hover {
     background: rgba(248, 113, 113, 0.15);
     color: var(--red);
+}
+
+.btn-icon-label {
+    background: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: all 0.15s;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.btn-icon-label:hover {
+    background: var(--surface2);
+    color: var(--text);
+    border-color: var(--text-muted);
+}
+
+.btn-icon-label.delete:hover {
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--red);
+    border-color: var(--red);
+}
+
+/* ── Journal day stats toggle ────────────────────────────────────────────────── */
+.journal-day-stats-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 12px;
+    user-select: none;
+    width: fit-content;
+    transition: color 0.15s;
+}
+
+.journal-day-stats-toggle:hover,
+.journal-day-stats-toggle.stats-open {
+    color: var(--accent);
+}
+
+.stats-arrow {
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.15s;
 }
 
 /* EMPTY STATE */
@@ -1047,6 +1165,24 @@ tbody tr:hover {
     color: #c8deff;
 }
 
+/* Trial banner urgency states */
+.trial-banner--warn {
+    background: linear-gradient(90deg, #3a2a0a 0%, #4a3510 100%);
+    border-bottom-color: rgba(251, 146, 60, 0.35);
+    color: #fde8c8;
+}
+.trial-banner--warn .trial-banner-btn {
+    background: #f97316;
+}
+.trial-banner--urgent {
+    background: linear-gradient(90deg, #3a0f0f 0%, #4a1515 100%);
+    border-bottom-color: rgba(239, 68, 68, 0.35);
+    color: #fecaca;
+}
+.trial-banner--urgent .trial-banner-btn {
+    background: #ef4444;
+}
+
 /* ── PAYWALL OVERLAY ───────────────────────────────────────────────────────── */
 .paywall-overlay {
     position: fixed;
@@ -1117,9 +1253,24 @@ tbody tr:hover {
     color: var(--text-secondary);
 }
 
+.paywall-features-block {
+    margin-bottom: 20px;
+    text-align: left;
+    width: 100%;
+}
+
+.paywall-features-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
 .paywall-features {
     list-style: none;
-    margin-bottom: 28px;
+    margin-bottom: 0;
     text-align: left;
     display: inline-block;
 }
@@ -1162,6 +1313,22 @@ tbody tr:hover {
 
 .paywall-signout:hover {
     color: var(--text-secondary);
+}
+
+.paywall-support {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.paywall-support-link {
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.paywall-support-link:hover {
+    opacity: 0.8;
 }
 
 /* ── AUTH PAGE ─────────────────────────────────────────────────────────────── */
@@ -1493,6 +1660,37 @@ textarea:disabled {
     font-size: 12px;
     color: var(--text-muted);
     margin-top: 12px;
+}
+
+.ql-def {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    margin-top: -4px;
+}
+
+/* ── Field definition tooltip badge ─────────────────────────────────────────── */
+.field-def {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: help;
+    vertical-align: middle;
+    margin-left: 4px;
+    font-style: normal;
+    transition: background 0.15s;
+}
+
+.field-def:hover {
+    background: var(--accent);
+    color: #fff;
 }
 
 .ql-summary {
@@ -1859,6 +2057,35 @@ textarea:disabled {
     margin-bottom: 24px;
 }
 
+/* ── Report mode toggle ─────────────────────────────────────────────────────── */
+.report-mode-toggle {
+    display: flex;
+    gap: 0;
+    margin-bottom: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px;
+    width: fit-content;
+}
+
+.report-mode-btn {
+    padding: 8px 20px;
+    border-radius: calc(var(--radius) - 2px);
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.report-mode-btn.active {
+    background: var(--accent);
+    color: #fff;
+}
+
 .report-config-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -2108,6 +2335,29 @@ textarea:disabled {
     letter-spacing: -1px;
 }
 
+.report-revenue-block {
+    margin-top: 4px;
+}
+
+.report-revenue-statement {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.report-revenue-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.report-revenue-row {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 8px;
+}
+
 .report-footer-note {
     margin-top: 32px;
     font-size: 11px;
@@ -2145,6 +2395,7 @@ textarea:disabled {
     .report-footer-note { color: #666 !important; }
     .report-logo-mark, .report-conv-rate { color: #2563eb !important; }
     .report-best-val { color: #059669 !important; }
+    .report-revenue-statement { color: #059669 !important; }
 }
 
 /* RESPONSIVE — TABLET */
@@ -2155,6 +2406,7 @@ textarea:disabled {
 
     .charts-row {
         grid-template-columns: 1fr;
+        flex-direction: column;
     }
 
     .conversion-grid {
@@ -2164,11 +2416,61 @@ textarea:disabled {
     .table-wrap {
         border-radius: 10px;
         font-size: 13px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     th, td {
         padding: 11px 10px;
     }
+
+    /* Tabs — scrollable on mobile */
+    .tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { white-space: nowrap; flex-shrink: 0; font-size: 13px; padding: 0 14px; }
+
+    /* Header — tighter on mobile */
+    .header-inner { padding: 0 16px; gap: 8px; }
+    .logo span { display: none; }
+
+    /* KPI grid — 2 columns on mobile */
+    .kpi-value { font-size: 28px; }
+
+    /* Form rows — single column on mobile */
+    .form-row { flex-direction: column; gap: 0; }
+
+    /* Report config — single column */
+    .report-config-row { flex-direction: column; }
+
+    /* Quick log wizard — full width inputs */
+    .ql-card { padding: 32px 20px; margin: 16px; width: auto; }
+    .ql-input { width: 140px; font-size: 52px; }
+
+    /* Quota bars */
+    .quota-bar-row { grid-template-columns: 1fr; }
+    .quota-bar-pct { grid-column: 1; grid-row: auto; text-align: right; }
+
+    /* Journal */
+    .journal-entry-actions { flex-wrap: wrap; }
+
+    /* Footer */
+    .app-footer-links { gap: 6px 14px; }
+}
+
+@media (max-width: 480px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-value { font-size: 24px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .report-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .report-conv-row { flex-direction: column; gap: 8px; }
+    .report-conv-arrow { transform: rotate(90deg); }
+    .btn-log-day { font-size: 13px; padding: 8px 14px; }
 }
 
 /* RESPONSIVE — MOBILE */
@@ -2302,15 +2604,22 @@ textarea:disabled {
 /* ── App Legal Footer ──────────────────────────────────────────────────────── */
 .app-legal-footer {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 24px 0;
+    gap: 12px;
+    padding: 28px 0 32px;
     border-top: 1px solid var(--border);
     font-size: 12px;
     color: var(--text-muted);
+    text-align: center;
+}
+
+.app-footer-links {
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 20px;
 }
 
 .app-legal-footer a {
@@ -2323,6 +2632,11 @@ textarea:disabled {
     color: var(--accent);
 }
 
+.app-footer-home {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+}
+
 /* RESPONSIVE — SMALL MOBILE */
 @media (max-width: 400px) {
     .kpi-grid {
@@ -2332,4 +2646,146 @@ textarea:disabled {
     .kpi-value {
         font-size: 32px;
     }
+}
+
+/* ── Quota Progress Bars ─────────────────────────────────────────────────────── */
+.quota-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.quota-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.quota-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.quota-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.quota-bar-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 6px 12px;
+    align-items: center;
+}
+
+.quota-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+    grid-column: 1;
+}
+
+.quota-bar-count {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.quota-done {
+    color: var(--green) !important;
+}
+
+.quota-bar-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    grid-column: 1;
+}
+
+.quota-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+.quota-bar-pct {
+    font-size: 12px;
+    color: var(--text-muted);
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+}
+
+/* ── Notifications settings ──────────────────────────────────────────────────── */
+.notification-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.reminder-status {
+    font-size: 13px;
+    color: var(--green);
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: rgba(52, 211, 153, 0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+/* ── Google Sign-In Button ───────────────────────────────────────────────────── */
+.btn-google {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 4px;
+    font-family: inherit;
+}
+
+.btn-google:hover {
+    background: var(--surface2);
+    border-color: var(--text-muted);
+}
+
+.btn-google:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
 }

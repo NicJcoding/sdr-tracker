@@ -12,8 +12,11 @@ const auth      = firebase.auth();
 const db        = firebase.firestore();
 const functions = firebase.functions();
 
+// Require sign-in on every new browser session (don't stay logged in after closing)
+auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+
 // ── Constants ─────────────────────────────────────────────────────────────────
-const TRIAL_DAYS = 5;
+const TRIAL_DAYS = 7;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -28,12 +31,42 @@ async function getUserDoc(uid) {
 
 /**
  * Creates the Firestore user document for a brand-new signup.
+ *
+ * If the email has a used_trials record:
+ *   - Was on an active paid plan → expired immediately (must re-subscribe)
+ *   - Was mid-trial → restore original trial_start so remaining days carry over
+ *   - Trial was already expired → expired immediately
+ * Otherwise → fresh 7-day trial.
  */
 async function createUserDoc(uid, email) {
+    const emailKey      = (email || '').toLowerCase();
+    const usedTrialSnap = emailKey
+        ? await db.collection('used_trials').doc(emailKey).get()
+        : null;
+
+    let trialStart = firebase.firestore.FieldValue.serverTimestamp();
+    let status     = 'trial';
+
+    if (usedTrialSnap && usedTrialSnap.exists) {
+        const prev = usedTrialSnap.data();
+
+        if (prev.subscription_status === 'active') {
+            // Was a paid subscriber — no free trial on re-signup
+            status = 'expired';
+        } else if (prev.subscription_status === 'trial' && prev.trial_start) {
+            // Still had trial days — restore original start date so remaining days carry over
+            trialStart = prev.trial_start;
+            status     = 'trial';
+        } else {
+            // Trial was already expired when they deleted
+            status = 'expired';
+        }
+    }
+
     await db.collection('users').doc(uid).set({
         email,
-        trial_start:         firebase.firestore.FieldValue.serverTimestamp(),
-        subscription_status: 'trial'
+        trial_start:         trialStart,
+        subscription_status: status,
     });
 }
 

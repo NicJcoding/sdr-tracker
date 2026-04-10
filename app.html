@@ -5,45 +5,156 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow" />
     <title>SDR Tracker</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+ <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+ <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+ <link rel="apple-touch-icon" href="/favicon-192.png">
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-PM4vFw3-3rx7JpJPclHEW.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
 </head>
 <body>
 
     <!-- ── Welcome / Onboarding Overlay (shown on first login only) ────────── -->
     <div class="welcome-overlay" id="welcome-overlay" style="display:none">
         <div class="welcome-card">
-            <div class="welcome-logo">
-                <svg width="40" height="40" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-w" x1="0" y1="36" x2="36" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f9cf9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#lg-w)"/><path d="M14,8 C14,8 3,8 3,14 C3,20 14,20 14,24 C14,28 3,28 3,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18,8 L33,8 M25.5,8 L25.5,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
-                <span>SDR Tracker</span>
-            </div>
-            <h2 class="welcome-title">Welcome to SDR Tracker</h2>
-            <p class="welcome-subtitle">Your personal performance tracker built for SDRs who want to stay on top of their numbers every day.</p>
 
-            <div class="welcome-trial-box">
-                <div class="welcome-trial-icon">✦</div>
-                <div class="welcome-trial-days">5-Day Free Trial</div>
-                <div class="welcome-trial-desc">Full access to all features, no credit card required. After your trial ends, continue for just <strong>$4.99/month</strong>. Cancel anytime.</div>
+            <!-- Progress indicator -->
+            <div class="ob-progress">
+                <div class="ob-dot ob-dot--active" data-step="1"></div>
+                <div class="ob-dot" data-step="2"></div>
+                <div class="ob-dot" data-step="3"></div>
+                <div class="ob-dot" data-step="4"></div>
             </div>
 
-            <div class="welcome-features">
-                <div class="welcome-feature">✓ Log daily calls, emails & LinkedIn touches</div>
-                <div class="welcome-feature">✓ Track meetings booked & SQOs created</div>
-                <div class="welcome-feature">✓ Real-time dashboard & conversion rates</div>
-                <div class="welcome-feature">✓ Your data synced across all devices</div>
+            <!-- Step 1: Welcome + Terms -->
+            <div class="ob-step" id="ob-step-1">
+                <div class="welcome-logo">
+                    <svg width="40" height="40" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-w" x1="0" y1="36" x2="36" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f9cf9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#lg-w)"/><path d="M14,8 C14,8 3,8 3,14 C3,20 14,20 14,24 C14,28 3,28 3,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18,8 L33,8 M25.5,8 L25.5,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+                    <span>SDR Tracker</span>
+                </div>
+                <h2 class="welcome-title">Welcome to SDR Tracker</h2>
+                <p class="welcome-subtitle">Your personal performance record. Yours forever, no matter where you work.</p>
+                <div class="welcome-trial-box">
+                    <div class="welcome-trial-icon">✦</div>
+                    <div class="welcome-trial-days">7-Day Free Trial</div>
+                    <div class="welcome-trial-desc">Full access, no credit card required. Just <strong>$11.99/month</strong> after. Cancel anytime.</div>
+                </div>
+                <div class="ob-name-field">
+                    <label for="ob-name-input">Your first name</label>
+                    <input type="text" id="ob-name-input" placeholder="e.g. Alex" autocomplete="given-name" />
+                </div>
+                <div class="welcome-terms">
+                    <label class="terms-label">
+                        <input type="checkbox" id="terms-checkbox" />
+                        <span>I agree to the <button class="link-btn" id="show-terms-btn">Terms of Service</button> and <button class="link-btn" id="show-privacy-btn">Privacy Policy</button></span>
+                    </label>
+                </div>
+                <button class="btn-primary ob-btn" id="ob-next-1" disabled>Continue</button>
+                <p class="welcome-note">By continuing you agree to our <button class="link-btn" id="show-terms-btn-2">Terms of Service</button>, including our refund policy and binding arbitration clause.</p>
             </div>
 
-            <div class="welcome-terms">
-                <label class="terms-label">
-                    <input type="checkbox" id="terms-checkbox" />
-                    <span>I agree to the <button class="link-btn" id="show-terms-btn">Terms of Service</button> and <button class="link-btn" id="show-privacy-btn">Privacy Policy</button></span>
-                </label>
+            <!-- Step 2: Role -->
+            <div class="ob-step" id="ob-step-2" style="display:none">
+                <h2 class="ob-question">What's your role?</h2>
+                <p class="ob-desc">We'll tailor your dashboard and metrics to match how you work.</p>
+                <div class="ob-role-grid">
+                    <button class="ob-role-card" data-role="sdr">
+                        <div class="ob-role-header">
+                            <span class="ob-role-title">SDR</span>
+                            <span class="ob-role-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        </div>
+                        <div class="ob-role-sub">Sales Development Representative</div>
+                    </button>
+                    <button class="ob-role-card" data-role="bdr">
+                        <div class="ob-role-header">
+                            <span class="ob-role-title">BDR</span>
+                            <span class="ob-role-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        </div>
+                        <div class="ob-role-sub">Business Development Representative</div>
+                    </button>
+                    <button class="ob-role-card" data-role="ae">
+                        <div class="ob-role-header">
+                            <span class="ob-role-title">AE</span>
+                            <span class="ob-role-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        </div>
+                        <div class="ob-role-sub">Account Executive</div>
+                    </button>
+                    <button class="ob-role-card" data-role="manager">
+                        <div class="ob-role-header">
+                            <span class="ob-role-title">Manager</span>
+                            <span class="ob-role-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        </div>
+                        <div class="ob-role-sub">Sales Manager / Team Lead</div>
+                    </button>
+                </div>
+                <button class="btn-primary ob-btn" id="ob-next-2" disabled>Continue</button>
             </div>
 
-            <button class="btn-primary welcome-cta" id="welcome-cta-btn" disabled>
-                Start My Free Trial
-            </button>
-            <p class="welcome-note">No credit card required for trial &mdash; $4.99/month after. By starting your trial you agree to our <button class="link-btn" id="show-terms-btn-2">Terms of Service</button>, including our refund policy and binding arbitration clause. Cancel anytime.</p>
+            <!-- Step 3: Quota -->
+            <div class="ob-step" id="ob-step-3" style="display:none">
+                <h2 class="ob-question">What's your monthly quota?</h2>
+                <p class="ob-desc">Set your goal targets. We'll track your progress on the dashboard from day one.</p>
+                <div class="ob-quota-inputs">
+                    <div class="ob-quota-field">
+                        <label id="ob-label-primary">
+                            SAL Target
+                            <span class="ob-definition">Sales Accepted Lead: a meeting or demo that your AE accepts as qualified</span>
+                        </label>
+                        <input type="number" id="ob-quota-primary" placeholder="e.g. 20" min="0" />
+                    </div>
+                    <div class="ob-quota-field">
+                        <label id="ob-label-secondary">
+                            SQO Target
+                            <span class="ob-definition">Sales Qualified Opportunity: an SAL that advances to an active deal stage</span>
+                        </label>
+                        <input type="number" id="ob-quota-secondary" placeholder="e.g. 10" min="0" />
+                    </div>
+                </div>
+                <button class="btn-primary ob-btn" id="ob-next-3">Continue</button>
+                <button class="link-btn ob-skip" id="ob-skip-3">Skip for now</button>
+            </div>
+
+            <!-- Step 4: KPIs -->
+            <div class="ob-step" id="ob-step-4" style="display:none">
+                <h2 class="ob-question">What do you track daily?</h2>
+                <p class="ob-desc">Select the metrics your role uses. We'll highlight these on your log.</p>
+                <div class="ob-kpi-grid">
+                    <label class="ob-kpi-item">
+                        <input type="checkbox" value="calls" checked />
+                        <span>Calls Made</span>
+                    </label>
+                    <label class="ob-kpi-item">
+                        <input type="checkbox" value="emails" checked />
+                        <span>Emails Sent</span>
+                    </label>
+                    <label class="ob-kpi-item">
+                        <input type="checkbox" value="linkedin" />
+                        <span>LinkedIn Touches</span>
+                    </label>
+                    <label class="ob-kpi-item">
+                        <input type="checkbox" value="connects" checked />
+                        <span>Connects</span>
+                    </label>
+                    <label class="ob-kpi-item">
+                        <input type="checkbox" value="sals" checked />
+                        <span>SALs Booked</span>
+                    </label>
+                    <label class="ob-kpi-item">
+                        <input type="checkbox" value="sqos" />
+                        <span>SQOs Created</span>
+                    </label>
+                </div>
+                <button class="btn-primary ob-btn" id="ob-finish">Get Started</button>
+            </div>
+
         </div>
     </div>
 
@@ -55,20 +166,20 @@
                 <button class="modal-close" id="close-terms">✕</button>
             </div>
             <div class="modal-body">
-                <p><strong>Last updated: April 2, 2026</strong></p>
+                <p><strong>Last updated: April 10, 2026</strong></p>
                 <p>By using SDR Tracker ("the Service"), you agree to these Terms of Service. Please read them carefully. If you do not agree, do not use the Service.</p>
 
                 <h4>1. Use of Service</h4>
-                <p>SDR Tracker is a sales activity tracking tool intended for individual use by sales development representatives. You may not share your account credentials, resell access, or use the Service for any unlawful purpose. You are responsible for all activity that occurs under your account.</p>
+                <p>SDR Tracker is a sales activity tracking tool intended for individual use by sales development representatives, business development representatives, account executives, and similar sales professionals. You may not share your account credentials, resell access, or use the Service for any unlawful purpose. You are responsible for all activity that occurs under your account.</p>
 
                 <h4>2. Free Trial</h4>
-                <p>New accounts receive a 5-day free trial with full access to all features. No payment information is required during the trial period. At the end of your trial, a subscription of $4.99/month is required to continue using the Service. No refund is applicable to the free trial period as no charge is made.</p>
+                <p>New accounts receive a 7-day free trial with full access to all features. No payment information is required during the trial period. At the end of your trial, a subscription of $11.99/month is required to continue using the Service. No refund is applicable to the free trial period as no charge is made.</p>
 
                 <h4>3. Subscription &amp; Billing</h4>
-                <p>Subscriptions are billed monthly at $4.99 via Stripe. You may cancel at any time from your account settings. Cancellations take effect at the end of the current billing period. No refunds are issued for partial months already paid. All fees are exclusive of taxes, which may be added where required by law.</p>
+                <p>Subscriptions are billed monthly at $11.99 or annually at $99/year via Stripe. You may cancel at any time from your account settings. Cancellations take effect at the end of the current billing period. No refunds are issued for partial periods already paid. All fees are exclusive of taxes, which may be added where required by law.</p>
 
                 <h4>4. Refund Policy</h4>
-                <p>All subscription fees are non-refundable except where required by applicable law. Because the 5-day free trial provides full access at no charge, no refund is owed for the trial period. If you believe a charge was made in error, contact support@mysdrtracker.com within 30 days of the charge.</p>
+                <p>Monthly and annual subscription fees are non-refundable for the current billing period. Founding Member lifetime purchases are eligible for a full refund within 14 days of purchase — after 14 days all sales are final. If you believe a charge was made in error, contact support@mysdrtracker.com within 30 days of the charge.</p>
 
                 <h4>5. Your Data</h4>
                 <p>You own the data you input into the Service. By using the Service, you grant SDR Tracker a limited license to store, process, and display your data solely to provide the Service to you. We do not sell your data. See our Privacy Policy for full details.</p>
@@ -116,28 +227,27 @@
                 <button class="modal-close" id="close-privacy">✕</button>
             </div>
             <div class="modal-body">
-                <p><strong>Last updated: April 2, 2026</strong></p>
+                <p><strong>Last updated: April 10, 2026</strong></p>
                 <p>Your privacy matters to us. This policy explains what data we collect, how we use it, and your rights. By using SDR Tracker, you agree to the practices described below.</p>
 
                 <h4>1. Data We Collect</h4>
-                <p>We collect: (a) your email address when you create an account via Google Firebase Authentication; (b) the activity data you voluntarily log (calls made, emails sent, LinkedIn touches, meetings booked, SQOs created, notes); and (c) basic account metadata such as account creation date and trial/subscription status. We do not collect your name, phone number, physical address, or any payment card details.</p>
+                <p>We collect: (a) your email address and name; (b) the activity data you voluntarily log (calls, emails, LinkedIn touches, meetings, SALs, SQOs, pipeline, revenue, notes); (c) journal entries you create; (d) account preferences such as your role, quota targets, reminder settings, and custom tags; and (e) subscription and billing metadata. We do not collect your phone number, physical address, or payment card details. If you submit feedback, we store the text. To prevent repeated free trials, we retain a record of previously used email addresses even after account deletion.</p>
 
                 <h4>2. How We Use Your Data</h4>
-                <p>Your data is used solely to: provide and operate the SDR Tracker service; display your personal stats and dashboard; communicate with you about your account, trial status, and subscription; and respond to support requests. We do not use your data for advertising. We do not sell, rent, or trade your personal data to any third party.</p>
+                <p>Your data is used solely to provide and operate SDR Tracker, display your personal stats, send account and subscription communications, and respond to support requests. We do not use your data for advertising. We do not sell, rent, or trade your personal data to any third party.</p>
 
                 <h4>3. Analytics</h4>
-                <p>We do not use any third-party analytics services (such as Google Analytics). No behavioral tracking pixels or advertising scripts are loaded by this application.</p>
+                <p>We use Plausible Analytics on our marketing website — a privacy-focused service that collects no personal data and uses no cookies. The app itself loads no analytics. No advertising or tracking scripts are used anywhere.</p>
 
                 <h4>4. Cookies &amp; Local Storage</h4>
-                <p>We use Firebase Authentication cookies and session tokens solely to keep you securely logged in. No third-party tracking or advertising cookies are used. You may clear these cookies at any time through your browser settings, which will log you out of the Service.</p>
+                <p>We use Firebase Authentication cookies and session tokens solely to keep you securely logged in. No third-party tracking or advertising cookies are used.</p>
 
                 <h4>5. Third-Party Services</h4>
-                <p>We use the following third-party services to operate SDR Tracker. Each has its own privacy policy governing their handling of data:</p>
-                <p><strong>Google Firebase</strong> (Firebase Authentication &amp; Firestore): Handles user authentication and stores your activity data in the United States. Privacy policy: <strong>policies.google.com/privacy</strong></p>
-                <p><strong>Stripe</strong>: Handles all payment processing. When you subscribe, you provide payment information directly to Stripe. SDR Tracker never receives or stores your full card number or banking details. Privacy policy: <strong>stripe.com/privacy</strong></p>
+                <p>We use the following services to operate SDR Tracker:</p>
+                <p><strong>Google Firebase</strong>: Handles authentication and data storage. <strong>Stripe</strong>: Handles payment processing — we never store your card details. <strong>Resend</strong>: Delivers transactional emails (reminders, notifications). <strong>Plausible</strong>: Privacy-friendly analytics on marketing pages only. <strong>Google Fonts</strong>: Loads fonts; may transmit your IP to Google.</p>
 
-                <h4>6. Data Storage &amp; Retention</h4>
-                <p>Your data is stored in Google Firebase (Firestore) with encryption in transit (TLS) and at rest. Access is restricted to your authenticated account. We retain your data for as long as your account is active. If you request account deletion, we will delete your personal data from our systems within 30 days of receiving your request, except where we are required to retain it by law (e.g., financial records related to subscription billing).</p>
+                <h4>6. Data Storage, Retention &amp; Access</h4>
+                <p>Your data is stored in Google Firebase with encryption in transit (TLS) and at rest. We retain your data while your account is active. As the operator, we may access account data for support or maintenance purposes — we do not routinely review your logs or journal entries. To request deletion, email support@mysdrtracker.com with "Account Deletion Request" — we will process it within 30 days.</p>
 
                 <h4>7. International Data Transfers</h4>
                 <p>SDR Tracker is operated in the United States. Your data is processed and stored on servers in the United States. If you are located outside the United States, including in the European Economic Area (EEA), your data will be transferred to and processed in the US. For EEA users, such transfers are conducted under appropriate safeguards, including Standard Contractual Clauses (SCCs) as provided by Google Firebase and Stripe. By using the Service, you consent to this transfer.</p>
@@ -148,7 +258,7 @@
                 <h4>9. Children's Privacy</h4>
                 <p>The Service is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected information from a child under 13, please contact us at support@mysdrtracker.com and we will delete it promptly.</p>
 
-                <h4>10. Your Rights — GDPR (EU/EEA Users)</h4>
+                <h4>10. Your Rights: GDPR (EU/EEA Users)</h4>
                 <p>If you are located in the European Union or European Economic Area, you have the following rights regarding your personal data under the General Data Protection Regulation (GDPR). Our legal basis for processing your data is the performance of our contract with you (providing the Service).</p>
                 <p><strong>Right of Access:</strong> Request a copy of the personal data we hold about you.<br>
                 <strong>Right to Rectification:</strong> Request correction of inaccurate or incomplete data.<br>
@@ -158,7 +268,7 @@
                 <strong>Right to Object:</strong> Object to processing of your data in certain circumstances.<br>
                 To exercise any of these rights, email support@mysdrtracker.com. We will respond within 30 days. You also have the right to lodge a complaint with your local data protection authority.</p>
 
-                <h4>11. Your Rights — CCPA (California Users)</h4>
+                <h4>11. Your Rights: CCPA (California Users)</h4>
                 <p>If you are a California resident, you have the following rights under the California Consumer Privacy Act (CCPA):</p>
                 <p><strong>Right to Know:</strong> Request disclosure of the categories and specific pieces of personal information we have collected about you, and the purposes for which it was used.<br>
                 <strong>Right to Delete:</strong> Request deletion of your personal information, subject to certain exceptions.<br>
@@ -179,6 +289,127 @@
                 <p>For privacy questions, data requests, or concerns, contact us at support@mysdrtracker.com.</p>
             </div>
             <button class="btn-primary modal-accept" id="accept-privacy">Got it</button>
+        </div>
+    </div>
+
+    <!-- ── Log Activity Modal ───────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="log-modal" style="display:none">
+        <div class="modal-card nm-card">
+            <div class="nm-header" style="display:flex;align-items:center;justify-content:space-between;">
+                <h3 class="nm-title" id="log-modal-title">Log Activity</h3>
+                <button class="modal-close" id="log-modal-close">✕</button>
+            </div>
+            <div class="nm-body">
+                <div class="ql-prefill-hint" id="ql-prefill-hint" style="display:none">
+                    <span>Pre-filled from Quick Log. Add emails, LinkedIn, or notes below, then hit Save.
+                    <button type="button" class="ql-prefill-dismiss" id="ql-prefill-dismiss">✕</button>
+                </div>
+                <form id="log-form">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="calls">Calls Made</label>
+                            <input type="number" id="calls" placeholder="0" min="0" />
+                        </div>
+                        <div class="form-group">
+                            <label for="connects">Connects</label>
+                            <input type="number" id="connects" placeholder="0" min="0" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emails">Emails Sent</label>
+                            <input type="number" id="emails" placeholder="0" min="0" />
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn Touches</label>
+                            <input type="number" id="linkedin" placeholder="0" min="0" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sals">SALs <span class="field-def" title="Sales Accepted Lead">?</span></label>
+                            <input type="number" id="sals" placeholder="0" min="0" />
+                        </div>
+                        <div class="form-group">
+                            <label for="sqos">SQOs <span class="field-def" title="Sales Qualified Opportunity">?</span></label>
+                            <input type="number" id="sqos" placeholder="0" min="0" />
+                        </div>
+                    </div>
+                    <div class="form-revenue-section">
+                        <button type="button" class="form-revenue-toggle" id="revenue-toggle">
+                            <span>Revenue wins today?</span>
+                            <span class="revenue-toggle-arrow" id="revenue-toggle-arrow">›</span>
+                        </button>
+                        <div class="form-revenue-fields" id="revenue-fields" style="display:none">
+                            <div class="form-revenue-hint">Optional: track pipeline you created and deals that closed from your sourced meetings.</div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pipeline-created">Pipeline Sourced ($)</label>
+                                    <input type="number" id="pipeline-created" placeholder="e.g. 50000" min="0" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="deals-closed">Deals Closed Won</label>
+                                    <input type="number" id="deals-closed" placeholder="0" min="0" />
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="revenue-closed">Revenue Closed ($)</label>
+                                    <input type="number" id="revenue-closed" placeholder="e.g. 24000" min="0" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes (optional)</label>
+                        <textarea id="notes" placeholder="Any notes about today..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="nm-footer">
+                <button type="submit" form="log-form" class="btn-primary" id="submit-btn">Save Activity</button>
+                <button type="button" class="btn-ghost" id="cancel-edit" style="display:none">Cancel Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── New Month Goals Modal ────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="new-month-modal" style="display:none">
+        <div class="modal-card nm-card">
+            <div class="nm-header">
+                <h3 class="nm-title" id="nm-title">Set Your Goals for This Month</h3>
+            </div>
+
+            <div class="nm-body">
+                <div class="nm-midmonth-notice" id="nm-midmonth" style="display:none">
+                    <span id="nm-midmonth-text"></span>
+                </div>
+
+                <div class="nm-section">
+                    <p class="nm-section-label">Which metrics do you track?</p>
+                    <div class="nm-toggle-grid" id="nm-toggle-grid"></div>
+                </div>
+
+                <div class="nm-section">
+                    <p class="nm-section-label">Monthly targets</p>
+                    <div class="nm-targets-grid" id="nm-targets-grid"></div>
+                </div>
+
+                <div class="nm-section" id="nm-prior-section" style="display:none">
+                    <p class="nm-section-label">Activity before today <span class="nm-optional">(optional)</span></p>
+                    <p class="nm-hint">Enter totals for days you worked <strong>before signing up</strong>. These count toward your monthly total automatically. <strong>Do not log those days again</strong> via Log My Day.</p>
+                    <div class="nm-targets-grid" id="nm-prior-grid"></div>
+                </div>
+            </div>
+
+            <div class="nm-footer">
+                <button class="btn-primary" id="nm-confirm-btn">Save Goals</button>
+                <button class="link-btn" id="nm-skip-btn">Skip for now</button>
+            </div>
         </div>
     </div>
 
@@ -205,7 +436,6 @@
                 </div>
 
                 <div class="ql-slide" id="ql-slide-1">
-                    <div class="ql-emoji">🤝</div>
                     <div class="ql-question">How many connects did you get?</div>
                     <input type="number" class="ql-input" id="ql-connects" min="0" placeholder="0" />
                     <div class="ql-hint">Press Enter to continue</div>
@@ -214,7 +444,7 @@
                 <div class="ql-slide" id="ql-slide-2">
                     
                     <div class="ql-question">How many SALs did you book?</div>
-                    <div class="ql-def">Sales Accepted Lead — a meeting booked and accepted by AE</div>
+                    <div class="ql-def">Sales Accepted Lead: a meeting booked and accepted by AE</div>
                     <input type="number" class="ql-input" id="ql-sals" min="0" placeholder="0" />
                     <div class="ql-hint">Press Enter to continue</div>
                 </div>
@@ -222,7 +452,7 @@
                 <div class="ql-slide" id="ql-slide-3">
                     
                     <div class="ql-question">How many SALs became SQOs?</div>
-                    <div class="ql-def">Sales Qualified Opportunity — SAL progressed to a demo or discovery call</div>
+                    <div class="ql-def">Sales Qualified Opportunity: SAL progressed to a demo or discovery call</div>
                     <input type="number" class="ql-input" id="ql-sqos" min="0" placeholder="0" />
                     <div class="ql-hint">Press Enter to continue</div>
                 </div>
@@ -231,7 +461,7 @@
                 <div class="ql-slide" id="ql-slide-4" style="display:none">
                     
                     <div class="ql-question">Anything worth remembering?</div>
-                    <div class="ql-def">Optional — a great call, a tough rejection, a lesson learned</div>
+                    <div class="ql-def">Optional: a great call, a tough rejection, a lesson learned</div>
                     <textarea class="ql-notes-input" id="ql-notes" placeholder="Write it down..." rows="3"></textarea>
                     <div class="ql-hint">Press Enter or click Next to continue</div>
                 </div>
@@ -247,6 +477,63 @@
             <div class="quicklog-actions">
                 <button class="ql-btn-back" id="ql-back" style="visibility:hidden">← Back</button>
                 <button class="ql-btn-next" id="ql-next">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Subscribed Thank You Modal ──────────────────────────────────────── -->
+    <div class="modal-overlay" id="subscribed-modal" style="display:none">
+        <div class="modal-card subscribed-card" id="subscribed-card-inner">
+            <div class="subscribed-icon" id="subscribed-icon">🎉</div>
+            <h2 class="subscribed-title" id="subscribed-title">You're in!</h2>
+            <p class="subscribed-body" id="subscribed-body">Welcome to SDR Pro. Your career record is now permanent — keep logging, keep growing.</p>
+            <div class="subscribed-plan" id="subscribed-plan-label"></div>
+            <button class="btn-primary subscribed-cta" id="subscribed-close-btn">Let's Go</button>
+        </div>
+    </div>
+
+    <!-- ── Confirm Danger Modal ─────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="confirm-danger-modal" style="display:none">
+        <div class="modal-card confirm-danger-card">
+            <div class="confirm-danger-icon">⚠️</div>
+            <h3 class="confirm-danger-title" id="confirm-danger-title">Are you sure?</h3>
+            <p class="confirm-danger-body" id="confirm-danger-body"></p>
+            <div class="confirm-danger-actions">
+                <button type="button" class="btn-ghost" id="confirm-danger-cancel">Cancel</button>
+                <button type="button" class="btn-danger" id="confirm-danger-ok">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Nav Reminder Modal ────────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="nav-reminder-modal" style="display:none">
+        <div class="modal-card" style="max-width:400px;width:100%">
+            <div class="modal-header">
+                <h3 class="modal-title">Daily Reminder</h3>
+                <button class="modal-close" id="nav-reminder-close">✕</button>
+            </div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;line-height:1.6">Get an email on weekdays when you haven't logged yet. We'll only send it if you haven't already.</p>
+            <div class="tut-reminder-row" style="margin-top:0">
+                <input type="time" id="nav-reminder-time" class="tut-time-input" value="17:00" />
+                <button class="btn-primary" id="nav-reminder-save">Enable</button>
+            </div>
+            <p id="nav-reminder-status" style="display:none;font-size:13px;margin-top:12px"></p>
+            <button class="btn-ghost" id="nav-reminder-disable" style="display:none;margin-top:10px;width:100%">Turn Off Reminders</button>
+        </div>
+    </div>
+
+    <!-- ── Nav Feedback Modal ────────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="nav-feedback-modal" style="display:none">
+        <div class="modal-card" style="max-width:440px;width:100%">
+            <div class="modal-header">
+                <h3 class="modal-title">Send Feedback</h3>
+                <button class="modal-close" id="nav-feedback-close">✕</button>
+            </div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">What's working? What's broken? What do you wish existed?</p>
+            <textarea id="nav-feedback-text" class="feedback-textarea" placeholder="Your thoughts..." rows="5"></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+                <button class="btn-ghost" id="nav-feedback-cancel">Cancel</button>
+                <button class="btn-primary" id="nav-feedback-submit">Send</button>
             </div>
         </div>
     </div>
@@ -268,24 +555,20 @@
             </div>
             <div class="form-group">
                 <label>Tags</label>
-                <div class="tag-picker" id="qn-tag-picker">
-                    <button type="button" class="tag-preset" data-tag="win">Win</button>
-                    <button type="button" class="tag-preset" data-tag="loss">😤 Loss</button>
-                    <button type="button" class="tag-preset" data-tag="funny">😂 Funny</button>
-                    <button type="button" class="tag-preset" data-tag="upset">😠 Upset</button>
-                </div>
+                <div class="entry-tag-grid" id="qn-tag-grid"></div>
             </div>
             <div class="form-actions">
-                <button class="btn-primary" id="save-quick-note">Save Note</button>
+                <span class="qn-error" id="qn-error" style="display:none;color:#f87171;font-size:13px;"></span>
+                <button type="button" class="btn-primary" id="save-quick-note">Save Note</button>
             </div>
         </div>
     </div>
 
     <!-- ── Trial Banner (shown when in trial period) ───────────────────────── -->
     <div class="trial-banner" id="trial-banner" style="display:none">
-        <span id="trial-banner-text">5 days left in your free trial</span>
+        <span id="trial-banner-text">7 days left in your free trial</span>
         <div class="trial-banner-actions">
-            <button class="trial-banner-btn trial-banner-upgrade" id="trial-subscribe-btn">Upgrade &mdash; $4.99/mo</button>
+            <button class="trial-banner-btn trial-banner-upgrade" id="trial-subscribe-btn">Upgrade to Pro · $11.99/mo</button>
             <button class="trial-banner-dismiss" id="trial-banner-dismiss" title="Dismiss">✕</button>
         </div>
     </div>
@@ -300,13 +583,18 @@
             <h2 class="paywall-title">Your trial has ended. Your data hasn't.</h2>
             <p class="paywall-subtitle" id="paywall-subtitle">Your activity logs are saved and waiting. Subscribe to keep full access.</p>
 
-            <div class="paywall-price">
-                <span class="paywall-amount">$4.99</span>
-                <span class="paywall-period">/ month</span>
+            <div class="paywall-plan-toggle">
+                <button class="paywall-plan-btn active" id="plan-monthly-btn" data-plan="monthly">Monthly · $11.99</button>
+                <button class="paywall-plan-btn" id="plan-annual-btn" data-plan="annual">Annual · $99 <span class="plan-save-badge">Save 33%</span></button>
             </div>
 
-            <button class="btn-primary paywall-cta" id="paywall-subscribe-btn">
-                Keep My Career Record &mdash; $4.99/mo
+            <div class="paywall-price">
+                <span class="paywall-amount" id="paywall-amount">$11.99</span>
+                <span class="paywall-period" id="paywall-period">/ month</span>
+            </div>
+
+            <button class="btn-primary paywall-cta" id="paywall-subscribe-btn" data-plan="monthly">
+                Keep My Career Record · $11.99/mo
             </button>
 
             <div class="paywall-features-block">
@@ -315,7 +603,7 @@
                     <li>Unlimited logging</li>
                     <li>Interview report generator</li>
                     <li>Full analytics &amp; charts</li>
-                    <li>Your data &mdash; forever</li>
+                    <li>Your data, forever</li>
                 </ul>
             </div>
 
@@ -328,23 +616,56 @@
     </div>
 
     <div class="app">
+        <!-- ── Nav Drawer ──────────────────────────────────────────────────────── -->
+        <div class="nav-drawer-backdrop" id="nav-backdrop"></div>
+        <nav class="nav-drawer" id="nav-drawer">
+            <div class="nav-drawer-header">
+                <span class="nav-drawer-title">Menu</span>
+                <button class="nav-drawer-close" id="nav-drawer-close" aria-label="Close menu">✕</button>
+            </div>
+            <div class="nav-drawer-links">
+                <button class="nav-drawer-item active" data-tab="dashboard">
+                    <span class="ndi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Dashboard
+                </button>
+                <button class="nav-drawer-item" data-tab="metrics">
+                    <span class="ndi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Monthly Metrics
+                </button>
+                <button class="nav-drawer-item" data-tab="journal">
+                    <span class="ndi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Journal
+                </button>
+                <button class="nav-drawer-item" data-tab="report">
+                    <span class="ndi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>Report
+                </button>
+                <button class="nav-drawer-item" data-tab="settings">
+                    <span class="ndi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Settings
+                </button>
+            </div>
+            <div class="nav-drawer-footer">
+                <button class="nav-drawer-signout" id="drawer-signout-btn">Sign Out</button>
+            </div>
+        </nav>
+
         <header>
             <div class="header-inner">
+                <button class="hamburger-btn mobile-only" id="hamburger-btn" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
                 <a href="index.html" class="logo" title="Back to home">
-                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-h" x1="0" y1="36" x2="36" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f9cf9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#lg-h)"/><path d="M14,8 C14,8 3,8 3,14 C3,20 14,20 14,24 C14,28 3,28 3,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18,8 L33,8 M25.5,8 L25.5,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+                    <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-h" x1="0" y1="36" x2="36" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f9cf9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="36" height="36" rx="8" fill="url(#lg-h)"/><path d="M14,8 C14,8 3,8 3,14 C3,20 14,20 14,24 C14,28 3,28 3,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18,8 L33,8 M25.5,8 L25.5,28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
                     <span>SDR Tracker</span>
                 </a>
-                <nav class="tabs">
+                <div class="header-current-tab mobile-only" id="header-current-tab">Dashboard</div>
+                <nav class="desktop-tabs" id="desktop-tabs">
                     <button class="tab active" data-tab="dashboard">Dashboard</button>
-                    <button class="tab" data-tab="log">Log Activity</button>
+                    <button class="tab" data-tab="metrics">Monthly Metrics</button>
                     <button class="tab" data-tab="journal">Journal</button>
                     <button class="tab" data-tab="report">Report</button>
-                    <button class="tab" data-tab="history">History</button>
                     <button class="tab" data-tab="settings">Settings</button>
                 </nav>
                 <div class="header-actions">
-                    <button class="btn-quick-note" id="quick-note-btn">+ Quick Note</button>
-                    <button class="btn-ghost btn-signout" id="signout-btn">Sign Out</button>
+                    <button class="btn-feedback-nav" id="nav-reminder-btn" title="Set daily reminder">Daily Reminder</button>
+                    <button class="btn-feedback-nav" id="nav-feedback-btn" title="Send feedback">Feedback</button>
+                    <button class="btn-quick-note" id="quick-note-btn">+ Note</button>
                 </div>
             </div>
         </header>
@@ -360,8 +681,12 @@
                         <div class="greeting-date" id="greeting-date"></div>
                     </div>
                     <div class="greeting-right">
+                        <div class="greeting-days-logged" id="greeting-days-logged" style="display:none">
+                            <span class="greeting-days-icon" id="greeting-days-icon"></span>
+                            <span id="stat-days">0</span>
+                            <span class="greeting-days-label">days logged</span>
+                        </div>
                         <div class="greeting-streak" id="greeting-streak" style="display:none">
-                            <span class="streak-icon">🔥</span>
                             <div class="streak-info">
                                 <span class="streak-count" id="streak-count">0</span>
                                 <span class="streak-label">day streak</span>
@@ -384,8 +709,10 @@
 
                 <div class="section-header">
                     <h2>Performance Overview</h2>
-                    <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <button class="btn-log-day" id="quick-log-btn">Log My Day</button>
+                        <button class="btn-ghost" id="dash-log-toggle">Edit Activity</button>
+                        <button class="btn-ghost btn-customize" id="dash-customize-btn">Customize</button>
                         <div class="period-selector">
                             <button class="period-btn active" data-period="week">This Week</button>
                             <button class="period-btn" data-period="month">This Month</button>
@@ -394,231 +721,263 @@
                     </div>
                 </div>
 
-                <div class="kpi-grid">
-                    <div class="kpi-card color-blue">
-                        <div class="kpi-label">Calls Made</div>
-                        <div class="kpi-value" id="stat-calls">0</div>
-                        <div class="kpi-sub" id="stat-calls-avg">0 avg/day</div>
-                    </div>
-                    <div class="kpi-card color-purple">
-                        <div class="kpi-label">Connects</div>
-                        <div class="kpi-value" id="stat-connects">0</div>
-                        <div class="kpi-sub" id="stat-connects-avg">0 avg/day</div>
-                    </div>
-                    <div class="kpi-card color-orange">
-                        <div class="kpi-label">SALs <span class="field-def" title="Sales Accepted Lead — a meeting booked and accepted by the AE">?</span></div>
-                        <div class="kpi-value" id="stat-sals">0</div>
-                        <div class="kpi-sub" id="stat-sals-avg">0 avg/day</div>
-                    </div>
-                    <div class="kpi-card color-green">
-                        <div class="kpi-label">SQOs <span class="field-def" title="Sales Qualified Opportunity — a SAL that progressed to a demo or discovery call">?</span></div>
-                        <div class="kpi-value" id="stat-sqos">0</div>
-                        <div class="kpi-sub" id="stat-sqos-avg">0 avg/day</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Emails Sent</div>
-                        <div class="kpi-value" id="stat-emails">0</div>
-                        <div class="kpi-sub" id="stat-emails-avg">0 avg/day</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">LinkedIn</div>
-                        <div class="kpi-value" id="stat-linkedin">0</div>
-                        <div class="kpi-sub" id="stat-linkedin-avg">0 avg/day</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Days Logged</div>
-                        <div class="kpi-value" id="stat-days">0</div>
-                        <div class="kpi-sub">active days</div>
-                    </div>
-                    <div class="kpi-card color-pink">
-                        <div class="kpi-label">Connect Rate</div>
-                        <div class="kpi-value" id="stat-connect-rate">—</div>
-                        <div class="kpi-sub">connects / calls</div>
-                    </div>
-                    <div class="kpi-card color-green">
-                        <div class="kpi-label">Pipeline Sourced</div>
-                        <div class="kpi-value kpi-value--money" id="stat-pipeline">$0</div>
-                        <div class="kpi-sub" id="stat-deals-closed">0 deals closed</div>
-                    </div>
-                    <div class="kpi-card color-green">
-                        <div class="kpi-label">Revenue Sourced</div>
-                        <div class="kpi-value kpi-value--money" id="stat-revenue">$0</div>
-                        <div class="kpi-sub">closed won from your meetings</div>
-                    </div>
-                </div>
-
-                <!-- Quota Progress -->
-                <div class="quota-section" id="quota-section" style="display:none">
-                    <div class="quota-header">
-                        <span class="quota-title">This Month vs. Target</span>
-                    </div>
-                    <div class="quota-bars" id="quota-bars"></div>
-                </div>
-
-                <div class="charts-row">
-                    <div class="chart-card">
-                        <div class="chart-title">Sales Funnel</div>
-                        <div class="chart-container">
-                            <canvas id="funnel-chart"></canvas>
+                <!-- ACTIVITY section -->
+                <div class="dash-section" id="dash-section-activity" data-section="activity">
+                    <div class="dash-section-header">
+                        <span class="dash-section-title" id="dash-title-activity">Activity</span>
+                        <div class="dash-section-controls">
+                            <button class="dash-ctrl-edit" data-section="activity" title="Rename">Edit</button>
+                            <button class="dash-ctrl-hide" data-section="activity">Hide</button>
                         </div>
                     </div>
-                    <div class="chart-card">
-                        <div class="chart-title">14-Day Activity</div>
-                        <div class="chart-container">
-                            <canvas id="activity-chart"></canvas>
+                    <div class="kpi-grid">
+                        <div class="kpi-card color-blue">
+                            <div class="kpi-label" data-kpi-key="calls">Calls Made</div>
+                            <div class="kpi-value" id="stat-calls">0</div>
+                            <div class="kpi-sub" id="stat-calls-avg">0 avg/day</div>
+                        </div>
+                        <div class="kpi-card color-purple">
+                            <div class="kpi-label" data-kpi-key="connects">Connects</div>
+                            <div class="kpi-value" id="stat-connects">0</div>
+                            <div class="kpi-sub" id="stat-connects-avg">0 avg/day</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label" data-kpi-key="emails">Emails Sent</div>
+                            <div class="kpi-value" id="stat-emails">0</div>
+                            <div class="kpi-sub" id="stat-emails-avg">0 avg/day</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label" data-kpi-key="linkedin">LinkedIn</div>
+                            <div class="kpi-value" id="stat-linkedin">0</div>
+                            <div class="kpi-sub" id="stat-linkedin-avg">0 avg/day</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="conversion-section">
-                    <h3>Conversion Rates</h3>
-                    <div class="conversion-grid">
-                        <div class="conversion-item">
-                            <span class="conv-label">Connect Rate (Connects / Calls)</span>
-                            <span class="conv-value" id="conv-connect-rate">—</span>
-                        </div>
-                        <div class="conversion-item">
-                            <span class="conv-label">SAL Rate (SALs / Connects)</span>
-                            <span class="conv-value" id="conv-sal-rate">—</span>
-                        </div>
-                        <div class="conversion-item">
-                            <span class="conv-label">SQO Rate (SQOs / SALs)</span>
-                            <span class="conv-value" id="conv-sqo-rate">—</span>
-                        </div>
-                        <div class="conversion-item">
-                            <span class="conv-label">Total Touches</span>
-                            <span class="conv-value" id="conv-total-touches">0</span>
+                <!-- RESULTS section — SALs & SQOs funnel -->
+                <div class="dash-section" id="dash-section-results" data-section="results">
+                    <div class="dash-section-header">
+                        <span class="dash-section-title" id="dash-title-results">Results</span>
+                        <div class="dash-section-controls">
+                            <button class="dash-ctrl-edit" data-section="results" title="Rename">Edit</button>
+                            <button class="dash-ctrl-hide" data-section="results">Hide</button>
                         </div>
                     </div>
+                    <div class="kpi-grid kpi-grid--3">
+                        <div class="kpi-card color-orange">
+                            <div class="kpi-label" data-kpi-key="sals"><span class="kpi-label-text">SALs</span> <span class="field-def" title="Sales Accepted Lead: a meeting booked and accepted by the AE">?</span></div>
+                            <div class="kpi-value" id="stat-sals">0</div>
+                            <div class="kpi-sub" id="stat-sals-avg">0 avg/day</div>
+                        </div>
+                        <div class="kpi-card color-green">
+                            <div class="kpi-label" data-kpi-key="sqos"><span class="kpi-label-text">SQOs</span> <span class="field-def" title="Sales Qualified Opportunity: a SAL that progressed to a demo or discovery call">?</span></div>
+                            <div class="kpi-value" id="stat-sqos">0</div>
+                            <div class="kpi-sub" id="stat-sqos-avg">0 avg/day</div>
+                        </div>
+                        <div class="kpi-card color-pink">
+                            <div class="kpi-label" data-kpi-key="rate">Connect Rate</div>
+                            <div class="kpi-value" id="stat-connect-rate">—</div>
+                            <div class="kpi-sub">connects / calls</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REVENUE section -->
+                <div class="dash-section" id="dash-section-revenue" data-section="revenue">
+                    <div class="dash-section-header">
+                        <span class="dash-section-title" id="dash-title-revenue">Revenue</span>
+                        <div class="dash-section-controls">
+                            <button class="dash-ctrl-edit" data-section="revenue" title="Rename">Edit</button>
+                            <button class="dash-ctrl-hide" data-section="revenue">Hide</button>
+                        </div>
+                    </div>
+                    <div class="kpi-grid kpi-grid--2">
+                        <div class="kpi-card color-green">
+                            <div class="kpi-label" data-kpi-key="pipeline">Pipeline Sourced</div>
+                            <div class="kpi-value kpi-value--money" id="stat-pipeline">$0</div>
+                            <div class="kpi-sub" id="stat-deals-closed">0 deals closed</div>
+                        </div>
+                        <div class="kpi-card color-green">
+                            <div class="kpi-label" data-kpi-key="revenue">Revenue Sourced</div>
+                            <div class="kpi-value kpi-value--money" id="stat-revenue">$0</div>
+                            <div class="kpi-sub">closed won from your meetings</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUOTA PROGRESS section -->
+                <div class="dash-section" id="dash-section-quota" data-section="quota">
+                    <div class="dash-section-header">
+                        <span class="dash-section-title" id="dash-title-quota">Quota Progress</span>
+                        <div class="dash-section-controls">
+                            <button class="dash-ctrl-edit" data-section="quota" title="Rename">Edit</button>
+                            <button class="dash-ctrl-hide" data-section="quota">Hide</button>
+                        </div>
+                    </div>
+                    <div class="quota-section" id="quota-section" style="display:none">
+                        <div class="quota-bars" id="quota-bars"></div>
+                    </div>
+                </div>
+
+                <!-- CONVERSION RATES section -->
+                <div class="dash-section" id="dash-section-conversion" data-section="conversion">
+                    <div class="dash-section-header">
+                        <span class="dash-section-title" id="dash-title-conversion">Conversion Rates</span>
+                        <div class="dash-section-controls">
+                            <button class="dash-ctrl-edit" data-section="conversion" title="Rename">Edit</button>
+                            <button class="dash-ctrl-hide" data-section="conversion">Hide</button>
+                        </div>
+                    </div>
+                    <div class="conversion-section">
+                        <div class="conversion-grid">
+                            <div class="conversion-item">
+                                <span class="conv-label">Connect Rate (Connects / Calls)</span>
+                                <span class="conv-value" id="conv-connect-rate">—</span>
+                            </div>
+                            <div class="conversion-item">
+                                <span class="conv-label">SAL Rate (SALs / Connects)</span>
+                                <span class="conv-value" id="conv-sal-rate">—</span>
+                            </div>
+                            <div class="conversion-item">
+                                <span class="conv-label">SQO Rate (SQOs / SALs)</span>
+                                <span class="conv-value" id="conv-sqo-rate">—</span>
+                            </div>
+                            <div class="conversion-item">
+                                <span class="conv-label">Total Touches</span>
+                                <span class="conv-value" id="conv-total-touches">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHARTS section (bottom) -->
+                <div class="dash-section" id="dash-section-charts" data-section="charts">
+                    <div class="dash-section-header">
+                        <span class="dash-section-title" id="dash-title-charts">Activity Charts</span>
+                        <div class="dash-section-controls">
+                            <button class="dash-ctrl-edit" data-section="charts" title="Rename">Edit</button>
+                            <button class="dash-ctrl-hide" data-section="charts">Hide</button>
+                        </div>
+                    </div>
+                    <div class="charts-row">
+                        <div class="chart-card">
+                            <div class="chart-title">Sales Funnel</div>
+                            <div class="chart-container">
+                                <canvas id="funnel-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">14-Day Activity</div>
+                            <div class="chart-container">
+                                <canvas id="activity-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden sections tray (customize mode) -->
+                <div class="dash-hidden-bar" id="dash-hidden-bar" style="display:none"></div>
+
+                <!-- Recent entries (shows below dashboard after logging) -->
+                <div class="recent-entries-card" id="recent-entries-card" style="display:none">
+                    <div class="recent-entries-header">
+                        <h3>Recent Entries</h3>
+                        <button class="link-btn" data-go-tab="metrics">View all →</button>
+                    </div>
+                    <div id="recent-entries-list"></div>
                 </div>
 
                 <div class="empty-state" id="dashboard-empty" style="display:none">
-                    <p>No data yet. <button class="link-btn" data-go-tab="log">Log your first activity</button> to see your stats.</p>
+                    <p>No data yet. <button class="link-btn dash-log-toggle-btn">Log your first activity</button> to see your stats.</p>
                 </div>
             </section>
 
-            <!-- LOG ACTIVITY -->
-            <section id="log" class="view">
+            <!-- LOG ACTIVITY (form moved to dashboard panel) -->
+            <section id="log" class="view" style="display:none!important"></section>
+
+            <!-- HISTORY (moved to Settings) -->
+            <section id="history" class="view" style="display:none!important"></section>
+
+            <!-- METRICS -->
+            <section id="metrics" class="view">
                 <div class="section-header">
-                    <h2>Log Activity</h2>
+                    <h2>Monthly Metrics</h2>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <button class="btn-primary" id="metrics-empty-set-goals-btn" style="display:none">Set Goals</button>
+                        <button class="btn-ghost" id="metrics-set-goals-btn" style="display:none">Edit Goals</button>
+                    </div>
                 </div>
 
-                <div class="form-card">
-                    <form id="log-form">
-                        <div class="form-group">
-                            <label for="date">Date</label>
-                            <input type="date" id="date" required />
-                        </div>
+                <!-- Pacing summary message -->
+                <div class="metrics-pacing-message" id="metrics-pacing-message" style="display:none"></div>
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="calls">Calls Made</label>
-                                <input type="number" id="calls" placeholder="0" min="0" />
-                            </div>
-                            <div class="form-group">
-                                <label for="emails">Emails Sent</label>
-                                <input type="number" id="emails" placeholder="0" min="0" />
-                            </div>
-                        </div>
+                <!-- Progress cards -->
+                <div class="metrics-progress-grid" id="metrics-progress-grid"></div>
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="connects">Connects</label>
-                                <input type="number" id="connects" placeholder="0" min="0" />
-                            </div>
-                            <div class="form-group">
-                                <label for="linkedin">LinkedIn Touches</label>
-                                <input type="number" id="linkedin" placeholder="0" min="0" />
-                            </div>
-                        </div>
+                <!-- Today pacing callout -->
+                <div class="metrics-today-callout" id="metrics-today-callout" style="display:none">
+                    <div class="metrics-today-header">
+                        <span class="metrics-today-label">Needed today to stay on pace</span>
+                        <span class="metrics-today-date" id="metrics-today-date"></span>
+                    </div>
+                    <div class="metrics-today-grid" id="metrics-today-grid"></div>
+                </div>
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="sals">SALs <span class="field-def" title="Sales Accepted Lead — a meeting booked and accepted by the AE">?</span></label>
-                                <input type="number" id="sals" placeholder="0" min="0" />
-                            </div>
-                            <div class="form-group">
-                                <label for="sqos">SQOs <span class="field-def" title="Sales Qualified Opportunity — a SAL that progressed to a demo or discovery call">?</span></label>
-                                <input type="number" id="sqos" placeholder="0" min="0" />
-                            </div>
-                        </div>
+                <!-- Empty state (no goals) -->
+                <div class="empty-state" id="metrics-empty" style="display:none">
+                    <p class="empty-title">No goals set for this month</p>
+                    <p class="empty-sub">Set your monthly targets to track your pace and see if you're on track.</p>
+                </div>
 
-                        <!-- Revenue section — optional, collapsed by default -->
-                        <div class="form-revenue-section">
-                            <button type="button" class="form-revenue-toggle" id="revenue-toggle">
-                                <span>Revenue wins today?</span>
-                                <span class="revenue-toggle-arrow" id="revenue-toggle-arrow">›</span>
-                            </button>
-                            <div class="form-revenue-fields" id="revenue-fields" style="display:none">
-                                <div class="form-revenue-hint">Optional — track pipeline you created and deals that closed from your sourced meetings.</div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label for="pipeline-created">Pipeline Sourced ($)</label>
-                                        <input type="number" id="pipeline-created" placeholder="e.g. 50000" min="0" />
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="deals-closed">Deals Closed Won</label>
-                                        <input type="number" id="deals-closed" placeholder="0" min="0" />
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label for="revenue-closed">Revenue Closed ($)</label>
-                                        <input type="number" id="revenue-closed" placeholder="e.g. 24000" min="0" />
-                                    </div>
-                                </div>
+                <!-- Past months archive -->
+                <div class="metrics-archive-section" id="metrics-archive-section" style="display:none">
+                    <h3 class="metrics-archive-heading">Past Months</h3>
+                    <div class="metrics-archive-list" id="metrics-archive-list"></div>
+                </div>
+
+                <!-- All Entries (collapsible history) -->
+                <div class="metrics-history-section">
+                    <button class="metrics-history-toggle" id="metrics-history-toggle">
+                        <span>All Entries</span>
+                        <span id="metrics-history-arrow">›</span>
+                    </button>
+                    <div id="metrics-history-body" style="display:none">
+                        <div class="section-header" style="padding-top:12px">
+                            <span></span>
+                            <div style="display:flex;gap:8px;align-items:center">
+                                <button class="btn-ghost" id="metrics-export-csv-btn">⬇ Export PDF</button>
+                                <button class="btn-danger-sm" id="metrics-clear-all-btn">Clear All</button>
                             </div>
                         </div>
-
-                        <div class="form-group">
-                            <label for="notes">Notes (optional)</label>
-                            <textarea id="notes" placeholder="Any notes about today..."></textarea>
+                        <div class="table-wrap">
+                            <table id="metrics-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th data-kpi-key="calls">Calls</th>
+                                        <th data-kpi-key="connects">Connects</th>
+                                        <th data-kpi-key="emails">Emails</th>
+                                        <th data-kpi-key="linkedin">LinkedIn</th>
+                                        <th data-kpi-key="sals">SALs</th>
+                                        <th data-kpi-key="sqos">SQOs</th>
+                                        <th data-kpi-key="pipeline">Pipeline</th>
+                                        <th data-kpi-key="revenue">Revenue</th>
+                                        <th>Notes</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="metrics-history-rows"></tbody>
+                            </table>
                         </div>
-
-                        <div class="form-actions">
-                            <button type="submit" class="btn-primary" id="submit-btn">Save Activity</button>
-                            <button type="button" class="btn-ghost" id="cancel-edit" style="display:none">Cancel Edit</button>
+                        <div class="empty-state" id="metrics-history-empty" style="display:none">
+                            <div class="empty-icon">📋</div>
+                            <p class="empty-title">No logs yet</p>
+                            <p class="empty-sub">Every entry you log shows up here. Start building your record.</p>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </section>
 
-            <!-- HISTORY -->
-            <section id="history" class="view">
-                <div class="section-header">
-                    <h2>Activity History</h2>
-                    <button class="btn-ghost" id="export-csv-btn">⬇ Export CSV</button>
-                    <button class="btn-danger-sm" id="clear-all-btn">Clear All</button>
-                </div>
-
-                <div class="table-wrap">
-                    <table id="history-table">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Calls</th>
-                                <th>Connects</th>
-                                <th>Emails</th>
-                                <th>LinkedIn</th>
-                                <th>SALs</th>
-                                <th>SQOs</th>
-                                <th>Pipeline</th>
-                                <th>Revenue</th>
-                                <th>Notes</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody id="history-body"></tbody>
-                    </table>
-                </div>
-
-                <div class="empty-state" id="history-empty" style="display:none">
-                    <div class="empty-icon">📋</div>
-                    <p class="empty-title">No logs yet</p>
-                    <p class="empty-sub">Every entry you log shows up here. Start building your record.</p>
-                    <button class="btn-ghost" onclick="document.querySelector('[data-tab=log]').click()">Log Today</button>
-                </div>
-            </section>
             <!-- JOURNAL -->
             <section id="journal" class="view">
                 <div class="section-header">
@@ -626,14 +985,28 @@
                     <button class="btn-primary" id="new-entry-btn">+ New Entry</button>
                 </div>
 
-                <!-- Tag filter bar -->
-                <div class="journal-filters" id="journal-filters">
-                    <button class="filter-tag active" data-filter="all">All</button>
-                    <button class="filter-tag filter-win" data-filter="win">Win</button>
-                    <button class="filter-tag filter-loss" data-filter="loss">😤 Loss</button>
-                    <button class="filter-tag filter-funny" data-filter="funny">😂 Funny</button>
-                    <button class="filter-tag filter-upset" data-filter="upset">😠 Upset</button>
+                <!-- Unified tag filter bar -->
+                <div class="journal-tag-bar">
+                    <div class="journal-tag-bar-row">
+                        <span class="journal-filter-label">Tags</span>
+                        <div class="journal-filters" id="journal-filters">
+                            <button class="filter-tag active" data-filter="all">All</button>
+                        </div>
+                        <button type="button" class="jtb-add-btn" id="my-tags-add-btn">+ New Tag</button>
+                    </div>
+                    <!-- Inline new tag form (hidden) -->
+                    <div class="my-tags-form" id="my-tags-form" style="display:none">
+                        <input type="text" id="new-tag-name" class="my-tag-name-input" placeholder="Tag name (e.g. Happy)" maxlength="24" />
+                        <div class="color-swatches" id="color-swatches"></div>
+                        <div class="my-tags-form-actions">
+                            <button type="button" class="btn-primary my-tag-save-btn" id="save-new-tag-btn">Save Tag</button>
+                            <button type="button" class="btn-ghost" id="cancel-new-tag-btn">Cancel</button>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- hidden element kept for JS compat -->
+                <div id="my-tags-list" style="display:none"></div>
 
                 <!-- New/Edit entry form (hidden by default) -->
                 <div class="journal-form-card" id="journal-form-card" style="display:none">
@@ -654,17 +1027,7 @@
                         </div>
                         <div class="form-group">
                             <label>Tags</label>
-                            <div class="tag-picker" id="journal-tag-picker">
-                                <button type="button" class="tag-preset" data-tag="win">Win</button>
-                                <button type="button" class="tag-preset" data-tag="loss">😤 Loss</button>
-                                <button type="button" class="tag-preset" data-tag="funny">😂 Funny</button>
-                                <button type="button" class="tag-preset" data-tag="upset">😠 Upset</button>
-                            </div>
-                            <div class="custom-tag-input">
-                                <input type="text" id="journal-custom-tag" placeholder="Add custom tag..." />
-                                <button type="button" id="add-custom-tag-btn">Add</button>
-                            </div>
-                            <div class="custom-tags-list" id="custom-tags-list"></div>
+                            <div class="entry-tag-grid" id="entry-tag-grid"></div>
                         </div>
                         <div class="form-actions">
                             <button type="submit" class="btn-primary" id="journal-submit-btn">Save Entry</button>
@@ -679,33 +1042,31 @@
                 <div class="empty-state" id="journal-empty">
                     <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="48" height="48"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
                     <p class="empty-title">Your story starts here</p>
-                    <p class="empty-sub">Write about your best call this week. You'll thank yourself in 6 months.</p>
-                    <button class="btn-primary" id="journal-first-entry-btn">Write Your First Entry</button>
+                    <p class="empty-sub">Write about your best call this week.<br>You'll thank yourself in 6 months.</p>
                 </div>
             </section>
 
             <!-- REPORT -->
             <section id="report" class="view">
                 <div class="section-header">
-                    <h2>Interview Report</h2>
-                    <button class="btn-primary report-print-btn" id="report-print-btn">⬇ Download PDF</button>
-                </div>
-
-                <div class="report-intro">
-                    <p>Generate a clean, professional summary of your sales performance — ready to share in interviews or attach to your resume.</p>
-                </div>
-
-                <!-- Mode Toggle -->
-                <div class="report-mode-toggle">
-                    <button class="report-mode-btn active" data-mode="logs">From My Logs</button>
-                    <button class="report-mode-btn" data-mode="manual">Enter Manually</button>
+                    <div>
+                        <h2>Performance Report</h2>
+                        <p class="section-subtitle">A clean summary of your activity and results, ready for interviews, manager check-ins, or quarterly reviews.</p>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                        <div class="report-mode-toggle">
+                            <button class="report-mode-btn active" data-mode="logs">From My Logs</button>
+                            <button class="report-mode-btn" data-mode="manual">Enter Manually</button>
+                        </div>
+                        <button class="btn-primary" id="report-print-btn">Download PDF</button>
+                    </div>
                 </div>
 
                 <!-- Config -->
                 <div class="report-config-card">
                     <div class="report-config-row">
                         <div class="form-group">
-                            <label>Your Name <span class="report-optional">(shown on report)</span></label>
+                            <label>Your Name <span class="report-optional">shown on report</span></label>
                             <input type="text" id="report-name" placeholder="e.g. Jane Smith" />
                         </div>
                         <div class="form-group">
@@ -714,7 +1075,6 @@
                         </div>
                     </div>
 
-                    <!-- Logs mode: date range -->
                     <div class="report-config-row" id="report-range-row">
                         <div class="form-group">
                             <label>Date Range</label>
@@ -726,28 +1086,11 @@
                         </div>
                     </div>
 
-                    <!-- Revenue Impact — always manual, always shown -->
-                    <div class="report-config-row report-revenue-row">
-                        <div class="form-group">
-                            <label>Deals Closed Won <span class="report-optional">(from meetings you sourced)</span></label>
-                            <input type="number" id="revenue-deals" placeholder="e.g. 8" min="0" />
-                        </div>
-                        <div class="form-group">
-                            <label>Revenue Sourced <span class="report-optional">(total $ value closed)</span></label>
-                            <input type="text" id="revenue-amount" placeholder="e.g. 240000" />
-                        </div>
-                    </div>
-
-                    <!-- Manual mode: enter your own numbers -->
                     <div id="report-manual-inputs" style="display:none">
                         <div class="report-config-row">
                             <div class="form-group">
-                                <label>Time Period <span class="report-optional">(shown on report)</span></label>
+                                <label>Time Period <span class="report-optional">shown on report</span></label>
                                 <input type="text" id="manual-period" placeholder="e.g. Q1 2025 · Jan – Mar" />
-                            </div>
-                            <div class="form-group">
-                                <label>Days Active</label>
-                                <input type="number" id="manual-days" placeholder="e.g. 60" min="1" />
                             </div>
                         </div>
                         <div class="report-config-row">
@@ -769,9 +1112,46 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="report-config-row report-revenue-row">
+                        <div class="form-group" id="manual-pipeline-group" style="display:none">
+                            <label>Pipeline Sourced <span class="report-optional">$ value of opps created</span></label>
+                            <input type="text" id="manual-pipeline" placeholder="e.g. 500000" />
+                        </div>
+                        <div class="form-group">
+                            <label>Deals Closed Won <span class="report-optional">from meetings you sourced</span></label>
+                            <input type="number" id="revenue-deals" placeholder="e.g. 8" min="0" />
+                        </div>
+                        <div class="form-group">
+                            <label>Revenue Won <span class="report-optional">total $ value closed</span></label>
+                            <input type="text" id="revenue-amount" placeholder="e.g. 240000" />
+                        </div>
+                    </div>
                 </div>
 
-                <!-- The actual printable report -->
+                <!-- Narrative / Monthly Reflection -->
+                <div class="report-narrative-panel">
+                    <div class="report-narrative-header">
+                        <span class="report-narrative-title">Monthly Reflection</span>
+                        <span class="report-narrative-hint">Auto-saved · appears in your report</span>
+                    </div>
+                    <div class="report-narrative-fields">
+                        <div class="form-group">
+                            <label>What went well</label>
+                            <textarea id="rpt-narrative-well" rows="2" placeholder="Your biggest wins this month..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>What I'd improve</label>
+                            <textarea id="rpt-narrative-improve" rows="2" placeholder="What you'd do differently..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Focus for next month</label>
+                            <textarea id="rpt-narrative-focus" rows="2" placeholder="Your top priority going forward..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Printable report preview -->
                 <div class="report-preview" id="report-preview">
 
                     <div class="report-header-block">
@@ -806,8 +1186,12 @@
                             <div class="report-kpi-key">SQOs Created</div>
                         </div>
                         <div class="report-kpi">
-                            <div class="report-kpi-val" id="rpt-days">—</div>
-                            <div class="report-kpi-key">Days Active</div>
+                            <div class="report-kpi-val" id="rpt-kpi-deals">—</div>
+                            <div class="report-kpi-key">Deals Closed</div>
+                        </div>
+                        <div class="report-kpi">
+                            <div class="report-kpi-val" id="rpt-kpi-revenue">—</div>
+                            <div class="report-kpi-key">Revenue Won</div>
                         </div>
                     </div>
 
@@ -834,51 +1218,49 @@
                         </div>
                     </div>
 
-                    <div class="report-divider"></div>
-
-                    <div class="report-section-label">Daily Averages</div>
-                    <div class="report-avg-row">
-                        <div class="report-avg-item">
-                            <span class="report-avg-val" id="rpt-avg-calls">—</span>
-                            <span class="report-avg-key">calls/day</span>
-                        </div>
-                        <div class="report-avg-item">
-                            <span class="report-avg-val" id="rpt-avg-connects">—</span>
-                            <span class="report-avg-key">connects/day</span>
-                        </div>
-                        <div class="report-avg-item">
-                            <span class="report-avg-val" id="rpt-avg-sals">—</span>
-                            <span class="report-avg-key">SALs/day</span>
-                        </div>
-                        <div class="report-avg-item">
-                            <span class="report-avg-val" id="rpt-avg-sqos">—</span>
-                            <span class="report-avg-key">SQOs/day</span>
-                        </div>
-                    </div>
-
-                    <div class="report-divider"></div>
-
-                    <div class="report-best-row">
-                        <div class="report-best-card">
-                            <div class="report-best-label">Best Single Day — Calls</div>
-                            <div class="report-best-val" id="rpt-best-calls">—</div>
-                        </div>
-                        <div class="report-best-card">
-                            <div class="report-best-label">Best Single Day — Connects</div>
-                            <div class="report-best-val" id="rpt-best-connects">—</div>
-                        </div>
-                        <div class="report-best-card">
-                            <div class="report-best-label">Best Single Day — SALs</div>
-                            <div class="report-best-val" id="rpt-best-sals">—</div>
+                    <div id="rpt-avg-block">
+                        <div class="report-divider"></div>
+                        <div class="report-section-label">Daily Averages</div>
+                        <div class="report-avg-row">
+                            <div class="report-avg-item">
+                                <span class="report-avg-val" id="rpt-avg-calls">—</span>
+                                <span class="report-avg-key">calls/day</span>
+                            </div>
+                            <div class="report-avg-item">
+                                <span class="report-avg-val" id="rpt-avg-connects">—</span>
+                                <span class="report-avg-key">connects/day</span>
+                            </div>
+                            <div class="report-avg-item">
+                                <span class="report-avg-val" id="rpt-avg-sals">—</span>
+                                <span class="report-avg-key">SALs/day</span>
+                            </div>
+                            <div class="report-avg-item">
+                                <span class="report-avg-val" id="rpt-avg-sqos">—</span>
+                                <span class="report-avg-key">SQOs/day</span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Revenue Impact — only shown if filled in -->
+                    <!-- Revenue Impact -->
                     <div class="report-revenue-block" id="rpt-revenue-block" style="display:none">
                         <div class="report-divider"></div>
                         <div class="report-section-label">Revenue Impact</div>
                         <div class="report-revenue-statement" id="rpt-revenue-statement"></div>
                         <div class="report-revenue-sub">Sourced meetings that progressed through pipeline and closed as won revenue.</div>
+                    </div>
+
+                    <!-- Highlights (starred days) -->
+                    <div class="report-highlights-block" id="rpt-highlights-block" style="display:none">
+                        <div class="report-divider"></div>
+                        <div class="report-section-label">Highlights</div>
+                        <div id="rpt-highlights-list"></div>
+                    </div>
+
+                    <!-- Reflection narrative -->
+                    <div class="report-narrative-block" id="rpt-narrative-block" style="display:none">
+                        <div class="report-divider"></div>
+                        <div class="report-section-label">Reflection</div>
+                        <div id="rpt-narrative-content"></div>
                     </div>
 
                     <div class="report-footer-note">
@@ -890,7 +1272,7 @@
                     <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="48" height="48"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
                     <p class="empty-title">Your report is waiting</p>
                     <p class="empty-sub">Log even one day of activity and you'll have a report ready for any interview.</p>
-                    <button class="btn-ghost" onclick="document.querySelector('[data-tab=log]').click()">Log Today's Activity</button>
+                    <button class="btn-ghost" onclick="switchTab('dashboard')">Log Today's Activity</button>
                 </div>
             </section>
 
@@ -898,79 +1280,279 @@
             <section id="settings" class="view">
               <div class="section-header"><h2>Settings</h2></div>
 
-              <!-- Profile card -->
-              <div class="settings-card">
-                <h3 class="settings-card-title">Profile</h3>
-                <div class="form-group">
-                  <label>Email</label>
-                  <input type="email" id="settings-email" disabled />
+              <!-- Row 1: Profile + Billing -->
+              <div class="settings-row">
+
+                <!-- Profile card -->
+                <div class="settings-card">
+                  <h3 class="settings-card-title">Profile</h3>
+                  <div class="settings-profile-row">
+                    <div class="settings-avatar" id="settings-avatar"></div>
+                    <div class="settings-profile-info">
+                      <div class="settings-display-name" id="settings-display-name"></div>
+                      <div class="settings-email-row">
+                        <span id="settings-email-text" class="settings-email-text"></span>
+                        <span class="settings-provider-badge" id="settings-provider-badge"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn-signout" id="settings-signout-btn" onclick="signOut()">Sign Out</button>
                 </div>
-              </div>
 
-              <!-- Security card -->
-              <div class="settings-card">
-                <h3 class="settings-card-title">Security</h3>
-                <p class="settings-desc">We'll send a password reset link to your email address.</p>
-                <button class="btn-ghost" id="reset-password-btn">Send Password Reset Email</button>
-              </div>
+                <!-- Billing card -->
+                <div class="settings-card bc-card" id="billing-card">
+                  <!-- State header -->
+                  <div class="bc-header bc-header--trial" id="bc-header">
+                    <div class="bc-header-left">
+                      <div class="bc-status-dot" id="bc-dot"></div>
+                      <div>
+                        <div class="bc-plan-name" id="bc-plan-name">Free Trial</div>
+                        <div class="bc-plan-sub" id="bc-plan-sub">7 days remaining</div>
+                      </div>
+                    </div>
+                    <div class="bc-header-right">
+                      <div class="bc-price" id="bc-price">$0</div>
+                      <div class="bc-price-period" id="bc-price-period">today</div>
+                    </div>
+                  </div>
 
-              <!-- Billing card -->
-              <div class="settings-card">
-                <h3 class="settings-card-title">Billing</h3>
-                <div class="billing-status" id="billing-status-display"></div>
-                <button class="btn-ghost" id="manage-billing-btn">Manage Billing</button>
-                <!-- hide manage-billing-btn if no stripe customer, show subscribe btn instead -->
-                <button class="btn-primary" id="settings-subscribe-btn" style="display:none">Subscribe — $4.99/mo</button>
-              </div>
+                  <!-- Trial progress bar -->
+                  <div class="bc-trial-track" id="bc-trial-track" style="display:none">
+                    <div class="bc-trial-fill" id="bc-trial-fill"></div>
+                  </div>
 
-              <!-- Appearance card -->
-              <div class="settings-card">
-                <h3 class="settings-card-title">Appearance</h3>
-                <p class="settings-desc">Choose your preferred color theme.</p>
-                <div class="theme-selector">
-                  <button class="theme-btn" data-theme-val="dark">🌙 Dark</button>
-                  <button class="theme-btn" data-theme-val="light">☀️ Light</button>
-                  <button class="theme-btn" data-theme-val="system">💻 System</button>
+                  <!-- Founder perks (shown only for founding members) -->
+                  <div class="bc-founder-perks" id="bc-founder-perks">
+                    <div class="bc-founder-perks-title">Founding Member Perks</div>
+                    <ul>
+                      <li><span class="fp-check">✓</span> Lifetime access — pay once, never again</li>
+                      <li><span class="fp-check">✓</span> Price locked at $50, no matter what we charge later</li>
+                      <li><span class="fp-check">✓</span> Early access to new features</li>
+                      <li><span class="fp-check">✓</span> Direct input on the product roadmap</li>
+                      <li><span class="fp-check">✓</span> Priority support — reply goes straight to Nic</li>
+                    </ul>
+                  </div>
+
+                  <!-- Features -->
+                  <ul class="bc-features" id="bc-features-list">
+                    <li><span class="bc-check">✓</span> Unlimited activity logging</li>
+                    <li><span class="bc-check">✓</span> Monthly metrics and pacing</li>
+                    <li><span class="bc-check">✓</span> Interview report generator</li>
+                    <li><span class="bc-check">✓</span> Your data, forever</li>
+                  </ul>
+
+                  <!-- Subscribe block -->
+                  <div id="settings-subscribe-block" style="display:none">
+                    <div class="settings-plan-toggle bc-plan-toggle">
+                      <button class="settings-plan-btn active" id="settings-plan-monthly" data-plan="monthly">Monthly · $11.99</button>
+                      <button class="settings-plan-btn" id="settings-plan-annual" data-plan="annual">Annual · $99 <span class="plan-save-badge">Save 33%</span></button>
+                    </div>
+                    <button class="btn-primary bc-subscribe-btn" id="settings-subscribe-btn" data-plan="monthly">Subscribe · $11.99/mo</button>
+
+                    <!-- Founding Member option -->
+                    <div class="bc-ltm-row">
+                      <div class="bc-ltm-left">
+                        <div class="bc-ltm-top">
+                          <span class="bc-ltm-badge">⚡ Limited</span>
+                          <span class="bc-ltm-title">Founding Member · $50 one-time</span>
+                        </div>
+                        <div class="bc-ltm-value">Pay once, use forever. Locked in before pricing scales. First 100 users only.</div>
+                      </div>
+                      <button class="bc-ltm-btn" id="founder-checkout-btn" data-plan="founder" onclick="startCheckout(this)">Claim Spot</button>
+                    </div>
+                  </div>
+
+                  <!-- Manage billing (active users) -->
+                  <button class="btn-ghost bc-manage-btn" id="manage-billing-btn" style="display:none">Manage Billing</button>
                 </div>
-              </div>
 
-              <!-- Quota card -->
-              <div class="settings-card">
-                <h3 class="settings-card-title">Monthly Quota</h3>
-                <p class="settings-desc">Set your monthly targets. We'll show your progress on the dashboard.</p>
+              </div><!-- /row 1 -->
+
+              <!-- Row 2: Role + Appearance -->
+              <div class="settings-row">
+
+                <!-- Role card -->
+                <div class="settings-card">
+                  <h3 class="settings-card-title">My Role</h3>
+                  <p class="settings-desc">Helps us tailor your experience to your position.</p>
+                  <div class="role-selector">
+                    <button class="role-btn" data-role="sdr">SDR</button>
+                    <button class="role-btn" data-role="bdr">BDR</button>
+                    <button class="role-btn" data-role="ae">AE</button>
+                    <button class="role-btn" data-role="manager">Manager</button>
+                  </div>
+                </div>
+
+                <!-- Appearance card -->
+                <div class="settings-card">
+                  <h3 class="settings-card-title">Appearance</h3>
+                  <p class="settings-desc">Choose your preferred color theme.</p>
+                  <div class="theme-selector">
+                    <button class="theme-btn" data-theme-val="dark">Dark</button>
+                    <button class="theme-btn" data-theme-val="light">Light</button>
+                    <button class="theme-btn" data-theme-val="system">System</button>
+                  </div>
+                </div>
+
+              </div><!-- /row 2 -->
+
+              <!-- Monthly Targets card (full width) -->
+              <div class="settings-card settings-card--full">
+                <h3 class="settings-card-title">Monthly Targets</h3>
+                <p class="settings-desc">Set your monthly activity targets and choose which metrics matter to your role.</p>
+
+                <p class="settings-label" style="margin-bottom:10px">Metrics I track</p>
+                <div class="settings-kpi-toggles">
+                    <label class="settings-kpi-item">
+                        <input type="checkbox" class="settings-kpi-toggle" value="calls" checked />
+                        <span>Calls</span>
+                    </label>
+                    <label class="settings-kpi-item">
+                        <input type="checkbox" class="settings-kpi-toggle" value="connects" checked />
+                        <span>Connects</span>
+                    </label>
+                    <label class="settings-kpi-item">
+                        <input type="checkbox" class="settings-kpi-toggle" value="emails" />
+                        <span>Emails</span>
+                    </label>
+                    <label class="settings-kpi-item">
+                        <input type="checkbox" class="settings-kpi-toggle" value="linkedin" />
+                        <span>LinkedIn</span>
+                    </label>
+                    <label class="settings-kpi-item">
+                        <input type="checkbox" class="settings-kpi-toggle" value="sals" checked />
+                        <span>SALs</span>
+                    </label>
+                    <label class="settings-kpi-item">
+                        <input type="checkbox" class="settings-kpi-toggle" value="sqos" checked />
+                        <span>SQOs</span>
+                    </label>
+                </div>
+
+                <p class="settings-label" style="margin:16px 0 10px">Monthly targets</p>
                 <div class="form-row">
                   <div class="form-group">
-                    <label>SAL Target</label>
+                    <label>Calls</label>
+                    <input type="number" id="quota-calls" placeholder="e.g. 1000" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label>Connects</label>
+                    <input type="number" id="quota-connects" placeholder="e.g. 80" min="0" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Emails</label>
+                    <input type="number" id="quota-emails" placeholder="e.g. 500" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label>LinkedIn</label>
+                    <input type="number" id="quota-linkedin" placeholder="e.g. 200" min="0" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>SALs</label>
                     <input type="number" id="quota-sals" placeholder="e.g. 20" min="0" />
                   </div>
                   <div class="form-group">
-                    <label>SQO Target</label>
+                    <label>SQOs</label>
                     <input type="number" id="quota-sqos" placeholder="e.g. 10" min="0" />
-                  </div>
-                  <div class="form-group">
-                    <label>Call Target</label>
-                    <input type="number" id="quota-calls" placeholder="e.g. 400" min="0" />
                   </div>
                 </div>
                 <button class="btn-primary" id="save-quota-btn">Save Targets</button>
               </div>
-              <!-- Notifications card -->
-              <div class="settings-card">
-                <h3 class="settings-card-title">Daily Reminder</h3>
-                <p class="settings-desc">Get a browser notification to remind you to log your day.</p>
-                <div class="notification-row">
-                  <div class="form-group" style="flex:1">
-                    <label>Remind me at</label>
-                    <input type="time" id="reminder-time" value="17:00" />
+
+              <!-- Row 3: Reminder + Account -->
+              <div class="settings-row">
+
+                <!-- Notifications card -->
+                <div class="settings-card">
+                  <h3 class="settings-card-title">Daily Reminder</h3>
+                  <p class="settings-desc">Get an email reminder on weekdays to log your activity. Sent at your chosen time in your local timezone.</p>
+                  <div class="notification-row">
+                    <div class="form-group" style="flex:1">
+                      <label>Remind me at</label>
+                      <input type="time" id="reminder-time" value="17:00" />
+                    </div>
+                    <div class="form-group" style="flex:0">
+                      <label>&nbsp;</label>
+                      <button class="btn-primary" id="enable-reminder-btn">Save Reminder</button>
+                    </div>
                   </div>
-                  <div class="form-group" style="flex:0">
-                    <label>&nbsp;</label>
-                    <button class="btn-primary" id="enable-reminder-btn">Enable Reminder</button>
-                  </div>
+                  <div id="reminder-status" class="reminder-status" style="display:none"></div>
+                  <button class="btn-ghost" id="disable-reminder-btn" style="display:none;margin-top:8px">Disable Reminder</button>
                 </div>
-                <div id="reminder-status" class="reminder-status" style="display:none"></div>
-                <button class="btn-ghost" id="disable-reminder-btn" style="display:none;margin-top:8px">Disable Reminder</button>
+
+                <!-- Account card -->
+                <div class="settings-card">
+                  <h3 class="settings-card-title">Account</h3>
+                  <div class="account-meta">
+                    <div class="account-meta-item">
+                      <span class="account-meta-label">Member since</span>
+                      <span class="account-meta-value" id="settings-member-since">—</span>
+                    </div>
+                  </div>
+                  <p class="settings-desc" style="margin-top:16px">Send a password reset link to your email address.</p>
+                  <button class="btn-ghost" id="reset-password-btn">Send Password Reset Email</button>
+                  <p class="settings-desc" style="margin-top:20px">Replay the quick product tour at any time.</p>
+                  <button class="btn-ghost" id="retake-tutorial-btn">Retake Product Tour</button>
+                </div>
+
+              </div><!-- /row 3 -->
+
+              <!-- Activity History card -->
+              <div class="settings-card">
+                <div class="settings-history-header">
+                    <h3 class="settings-card-title" style="margin:0">Activity History</h3>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <button class="btn-ghost" id="export-csv-btn">⬇ Export PDF</button>
+                        <button class="btn-danger-sm" id="clear-all-btn">Clear All</button>
+                    </div>
+                </div>
+                <div class="table-wrap" style="margin-top:16px;overflow-x:auto">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Calls</th>
+                                <th>Connects</th>
+                                <th>Emails</th>
+                                <th>LinkedIn</th>
+                                <th>SALs</th>
+                                <th>SQOs</th>
+                                <th>Pipeline</th>
+                                <th>Revenue</th>
+                                <th>Notes</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="history-empty" style="display:none">
+                    <div class="empty-icon">📋</div>
+                    <p class="empty-title">No logs yet</p>
+                    <p class="empty-sub">Every entry you log shows up here. Start building your record.</p>
+                    <button class="btn-ghost dash-log-toggle-btn">Log Today</button>
+                </div>
               </div>
+
+              <!-- Feedback card -->
+              <div class="settings-card">
+                <h3 class="settings-card-title">Share Feedback</h3>
+                <p class="settings-desc">Got a feature idea or found a bug? Let us know. Your input shapes the roadmap.</p>
+                <textarea id="feedback-text" class="feedback-textarea" placeholder="What would make SDR Tracker better for you?" rows="4"></textarea>
+                <button class="btn-primary" id="submit-feedback-btn" style="margin-top:10px">Send Feedback</button>
+              </div>
+
+              <!-- Danger zone -->
+              <div class="settings-card settings-danger-zone">
+                <h3 class="settings-card-title settings-danger-title">Danger Zone</h3>
+                <p class="settings-desc">Permanently delete your account and all associated data. This cannot be undone.</p>
+                <button class="btn-danger" id="delete-account-btn">Delete My Account</button>
+              </div>
+
             </section>
         </main>
         <footer class="app-legal-footer">
@@ -980,10 +1562,28 @@
                 <a href="mailto:support@mysdrtracker.com">Support</a>
                 <a href="terms.html">Terms</a>
                 <a href="privacy.html">Privacy</a>
-                <a href="privacy.html#ccpa">Do Not Share My Info</a>
+                <a href="privacy.html#do-not-sell">Do Not Share My Info</a>
             </div>
             <span>© 2026 SDR Tracker, Inc. All rights reserved.</span>
         </footer>
+    </div>
+
+    <!-- ── TUTORIAL OVERLAY ───────────────────────────────────────────────── -->
+    <div id="tut-overlay" style="display:none">
+        <div id="tut-spotlight"></div>
+        <div id="tut-tooltip">
+            <div class="tut-progress">
+                <span class="tut-step-count" id="tut-step-count">1 / 5</span>
+                <div class="tut-dots" id="tut-dots"></div>
+            </div>
+            <h3 class="tut-title" id="tut-title"></h3>
+            <p class="tut-desc" id="tut-desc"></p>
+            <div id="tut-extra"></div>
+            <div class="tut-actions">
+                <button class="tut-skip" id="tut-skip">Skip tour</button>
+                <button class="tut-next" id="tut-next">Next →</button>
+            </div>
+        </div>
     </div>
 
     <div class="toast" id="toast"></div>

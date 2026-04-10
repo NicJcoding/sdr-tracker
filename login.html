@@ -5,8 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow" />
     <title>SDR Tracker — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+ <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+ <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+ <link rel="apple-touch-icon" href="/favicon-192.png">
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-PM4vFw3-3rx7JpJPclHEW.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
 </head>
 <body class="auth-page">
 
@@ -47,7 +59,7 @@
                     <input
                         type="email"
                         id="auth-email"
-                        placeholder="you@company.com"
+                        placeholder="you@gmail.com"
                         autocomplete="email"
                         required
                     />
@@ -55,13 +67,18 @@
 
                 <div class="form-group">
                     <label for="auth-password">Password</label>
-                    <input
-                        type="password"
-                        id="auth-password"
-                        placeholder="••••••••"
-                        autocomplete="current-password"
-                        required
-                    />
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="auth-password"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                            required
+                        />
+                        <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password">
+                            <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
                 </div>
 
                 <button type="submit" class="btn-primary auth-submit" id="auth-submit-btn">
@@ -84,14 +101,17 @@
     <script src="firebase-config.js"></script>
     <script src="auth.js"></script>
     <script>
-    // ── If already signed in, go straight to app ──────────────────────────────
-    auth.onAuthStateChanged(user => {
-        if (user) window.location.href = 'app.html';
-    });
+    // Always show login — do not auto-redirect even if session exists
 
     // ── UI state ──────────────────────────────────────────────────────────────
-    // Auto-switch to sign-up mode if ?signup=true is in the URL
     const urlParams = new URLSearchParams(window.location.search);
+    const isLTM     = urlParams.get('ltm') === '1'; // Founding Member flow
+    const LTM_URL   = 'https://buy.stripe.com/aFacMYeX99Js6XjeIg63K00';
+
+    // After auth, redirect to Stripe if ltm=1, otherwise go to app
+    function postAuthRedirect() {
+        window.location.href = isLTM ? LTM_URL : 'app.html';
+    }
     let isSignUp = urlParams.get('signup') === 'true';
 
     const titleEl      = document.getElementById('auth-title');
@@ -106,7 +126,9 @@
     function applyAuthMode() {
         if (isSignUp) {
             titleEl.textContent    = 'Create Account';
-            subtitleEl.textContent = 'Start your 5-day free trial today.';
+            subtitleEl.textContent = isLTM
+                ? 'Create your account, then complete your Founding Member purchase.'
+                : 'Start your 7-day free trial today.';
             submitBtn.textContent  = 'Create Account';
             toggleText.textContent = 'Already have an account?';
             toggleBtn.textContent  = 'Sign In';
@@ -151,10 +173,10 @@
                 const cred = await auth.createUserWithEmailAndPassword(email, password);
                 // Create Firestore user document with trial info
                 await createUserDoc(cred.user.uid, email);
-                window.location.href = 'app.html';
+                postAuthRedirect();
             } else {
                 await auth.signInWithEmailAndPassword(email, password);
-                window.location.href = 'app.html';
+                postAuthRedirect();
             }
         } catch (err) {
             submitBtn.disabled    = false;
@@ -178,11 +200,12 @@
         errorEl.style.display = 'none';
         try {
             await signInWithGoogle();
-            window.location.href = 'app.html';
+            postAuthRedirect();
         } catch (err) {
-            btn.disabled = false;
+            btn.disabled  = false;
             btn.innerHTML = GOOGLE_SVG + ' Continue with Google';
-            if (err.code !== 'auth/popup-closed-by-user') {
+            const dismissed = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'];
+            if (!dismissed.includes(err.code)) {
                 showError(friendlyError(err.code));
             }
         }
@@ -190,6 +213,7 @@
 
     function friendlyError(code) {
         const map = {
+            'auth/invalid-credential':   'Incorrect email or password. Please try again.',
             'auth/user-not-found':       'No account found with that email.',
             'auth/wrong-password':       'Incorrect password. Please try again.',
             'auth/email-already-in-use': 'An account with that email already exists.',
@@ -200,6 +224,16 @@
         };
         return map[code] || 'Something went wrong. Please try again.';
     }
+
+    // ── Password show/hide toggle ─────────────────────────────────────────────
+    document.getElementById('password-toggle').addEventListener('click', () => {
+        const input = document.getElementById('auth-password');
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        document.getElementById('eye-icon').innerHTML = isHidden
+            ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+            : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    });
     </script>
 </body>
 </html>

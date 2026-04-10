@@ -3,17 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact — SDR Tracker</title>
+    <title>Contact | SDR Tracker</title>
     <meta name="description" content="Get in touch with the SDR Tracker team. We're here to help.">
     <link rel="canonical" href="https://mysdrtracker.com/contact.html" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type"        content="website" />
     <meta property="og:url"         content="https://mysdrtracker.com/contact.html" />
-    <meta property="og:title"       content="Contact — SDR Tracker" />
+    <meta property="og:title"       content="Contact | SDR Tracker" />
     <meta property="og:description" content="Get in touch with the SDR Tracker team. We're here to help." />
+    <meta property="og:image"       content="https://mysdrtracker.com/og-image.png" />
     <meta property="og:site_name"   content="SDR Tracker" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="landing.css">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+ <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+ <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+ <link rel="apple-touch-icon" href="/favicon-192.png">
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-PM4vFw3-3rx7JpJPclHEW.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
 </head>
 <body>
 
@@ -32,7 +45,7 @@
             </div>
             <div class="nav-actions" id="nav-actions">
                 <a href="login.html" class="btn-nav-ghost">Sign In</a>
-                <a href="login.html" class="btn-nav-cta">Start Free Trial</a>
+                <a href="login.html?signup=true" class="btn-nav-cta">Start Free Trial</a>
             </div>
             <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">☰</button>
         </div>
@@ -51,7 +64,7 @@
         <!-- Info -->
         <div class="contact-info">
             <div class="contact-info-item">
-                <div class="contact-info-icon">✉️</div>
+                <div class="contact-info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
                 <div>
                     <h4>Email</h4>
                     <a href="mailto:support@mysdrtracker.com">support@mysdrtracker.com</a>
@@ -59,14 +72,14 @@
                 </div>
             </div>
             <div class="contact-info-item">
-                <div class="contact-info-icon">⚡</div>
+                <div class="contact-info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
                 <div>
                     <h4>Quick Help</h4>
-                    <p>For billing questions, account issues, or feature requests — we've got you.</p>
+                    <p>For billing questions, account issues, or feature requests. We are here to help.</p>
                 </div>
             </div>
             <div class="contact-info-item">
-                <div class="contact-info-icon">🔒</div>
+                <div class="contact-info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
                 <div>
                     <h4>Privacy &amp; Legal</h4>
                     <p>For privacy, data deletion, or legal inquiries, email us directly at <a href="mailto:support@mysdrtracker.com">support@mysdrtracker.com</a>.</p>
@@ -105,7 +118,7 @@
             </form>
 
             <div class="contact-success" id="contact-success">
-                <div class="success-icon">✅</div>
+                <div class="success-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
                 <h4>Message sent!</h4>
                 <p>Thanks for reaching out. We'll get back to you at your email address within one business day.</p>
             </div>
@@ -130,7 +143,7 @@
                         <a href="/#features">Features</a>
                         <a href="/#pricing">Pricing</a>
                         <a href="login.html">Sign In</a>
-                        <a href="login.html">Start Free Trial</a>
+                        <a href="login.html?signup=true">Start Free Trial</a>
                     </div>
                     <div class="footer-col">
                         <h4>Company</h4>
@@ -141,7 +154,7 @@
                         <h4>Legal</h4>
                         <a href="terms.html">Terms of Service</a>
                         <a href="privacy.html">Privacy Policy</a>
-                        <a href="privacy.html#ccpa">Do Not Share My Info</a>
+                        <a href="privacy.html#do-not-sell">Do Not Share My Info</a>
                     </div>
                 </div>
             </div>
@@ -168,8 +181,8 @@
         hamburger.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
     });
 
-    // Contact form — mailto fallback (no backend needed)
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
+    // Contact form — sends via Firebase Cloud Function
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
         e.preventDefault();
         const name    = document.getElementById('contact-name').value.trim();
         const email   = document.getElementById('contact-email').value.trim();
@@ -179,19 +192,26 @@
         if (!name || !email || !message) return;
 
         const btn = document.getElementById('contact-submit');
-        btn.disabled = true;
-        btn.textContent = 'Sending...';
+        btn.disabled    = true;
+        btn.textContent = 'Sending…';
 
-        // Open mailto as fallback
-        const mailtoSubject = encodeURIComponent(`SDR Tracker Contact: ${subject || 'General'}`);
-        const mailtoBody    = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-        window.location.href = `mailto:support@mysdrtracker.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-
-        // Show success state after short delay
-        setTimeout(() => {
-            document.getElementById('contact-form').style.display = 'none';
+        try {
+            const res = await fetch(
+                'https://us-central1-my-sdr-tracker.cloudfunctions.net/sendContactEmail',
+                {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ name, email, subject, message }),
+                }
+            );
+            if (!res.ok) throw new Error('Server error');
+            document.getElementById('contact-form').style.display  = 'none';
             document.getElementById('contact-success').style.display = 'block';
-        }, 800);
+        } catch (err) {
+            btn.disabled    = false;
+            btn.textContent = 'Send Message';
+            alert('Could not send your message. Please email us directly at support@mysdrtracker.com');
+        }
     });
     </script>
 

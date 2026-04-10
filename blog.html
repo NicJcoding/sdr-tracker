@@ -16,8 +16,14 @@
  <meta property="og:image" content="https://mysdrtracker.com/og-image.png" />
  <meta property="og:site_name" content="SDR Tracker" />
 
- <link rel="stylesheet" href="landing.css">
- <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing.css">
+ <link rel="icon" type="image/x-icon" href="/favicon.ico">
+ <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+ <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+ <link rel="apple-touch-icon" href="/favicon-192.png">
 
  <script type="application/ld+json">
  {
@@ -33,6 +39,12 @@
  }
  }
  </script>
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-PM4vFw3-3rx7JpJPclHEW.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
 </head>
 <body>
 
@@ -47,6 +59,8 @@
  <a href="/#features">Features</a>
  <a href="/#pricing">Pricing</a>
  <a href="blog.html" style="color:var(--accent)">Blog</a>
+ <a href="about.html">My Story</a>
+ <a href="/#faq">FAQ</a>
  </div>
  <div class="nav-actions" id="nav-actions">
  <a href="login.html" class="btn-nav-ghost">Sign In</a>
@@ -146,12 +160,46 @@
  </div>
  </section>
 
+ <!-- ── FAQ ─────────────────────────────────────────────────────────────── -->
+ <section class="faq" id="faq">
+  <div class="container">
+   <div class="section-tag">FAQ</div>
+   <h2 class="section-heading">Common questions about SDR Tracker</h2>
+   <div class="faq-list">
+    <details class="faq-item" open>
+     <summary>What is SDR Tracker?</summary>
+     <p>SDR Tracker is a personal performance tracking tool built for SDRs, BDRs, and AEs. Log your daily activity, track your metrics over time, and own your performance data regardless of which company you work for.</p>
+    </details>
+    <details class="faq-item">
+     <summary>How is this different from my company's CRM?</summary>
+     <p>Your CRM (Salesforce, HubSpot, Outreach) belongs to your employer. When you leave, you lose everything. SDR Tracker is your personal record that travels with you across every job you'll ever have.</p>
+    </details>
+    <details class="faq-item">
+     <summary>What metrics can I track?</summary>
+     <p>Calls, emails, LinkedIn touches, connects, SALs, SQOs, pipeline sourced, deals closed, and revenue. The dashboard automatically calculates your connect rate, SAL rate, and SQO conversion rate in real time.</p>
+    </details>
+    <details class="faq-item">
+     <summary>Is there a free trial?</summary>
+     <p>Yes. 7 days, full access, no credit card required. After that it's $11.99/month and you can cancel anytime.</p>
+    </details>
+    <details class="faq-item">
+     <summary>Can I use this for job interviews or performance reviews?</summary>
+     <p>That's exactly what it's built for. Generate a professional report with your metrics and walk into any interview or review with hard numbers to back up everything you say.</p>
+    </details>
+    <details class="faq-item">
+     <summary>Does it work on mobile?</summary>
+     <p>Yes. Fully responsive on any device. Log your day from your phone after your last call and review your dashboard on your laptop at end of week.</p>
+    </details>
+   </div>
+  </div>
+ </section>
+
  <!-- ── CTA BANNER ────────────────────────────────────────────────────────── -->
  <section class="final-cta">
  <div class="container">
  <h2>Start tracking your SDR metrics today.</h2>
  <p>The personal performance tracker built for sales development reps, BDRs, and AEs.</p>
- <a href="login.html?signup=true" class="btn-cta-primary">Start Free Trial — No Credit Card</a>
+ <a href="login.html?signup=true" class="btn-cta-primary">Start Free Trial, No Credit Card</a>
  </div>
  </section>
 

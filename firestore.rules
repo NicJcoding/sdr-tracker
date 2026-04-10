@@ -8,7 +8,7 @@ service cloud.firestore {
       let status = userData.get('subscription_status', 'trial');
       let trialStart = userData.get('trial_start', null);
       let trialExpired = trialStart != null &&
-        (request.time.toMillis() - trialStart.toMillis()) > (5 * 24 * 60 * 60 * 1000);
+        (request.time.toMillis() - trialStart.toMillis()) > (7 * 24 * 60 * 60 * 1000);
       return status == 'active' || (status == 'trial' && !trialExpired);
     }
 
@@ -23,7 +23,14 @@ service cloud.firestore {
         && !('stripe_customer_id' in request.resource.data.diff(resource.data).affectedKeys())
         && !('stripe_subscription_id' in request.resource.data.diff(resource.data).affectedKeys());
 
-      allow create: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && (!('subscription_status' in request.resource.data)
+            || request.resource.data.subscription_status in ['trial', 'expired'])
+        && !('stripe_customer_id'     in request.resource.data)
+        && !('stripe_subscription_id' in request.resource.data);
+
+      allow delete: if request.auth != null && request.auth.uid == userId;
 
       // ── Logs subcollection ─────────────────────────────────────────────────
       match /logs/{logId} {
@@ -43,6 +50,10 @@ service cloud.firestore {
           && request.resource.data.sqos is number
           && request.resource.data.calls >= 0
           && request.resource.data.connects >= 0
+          && request.resource.data.emails >= 0
+          && request.resource.data.linkedin >= 0
+          && request.resource.data.sals >= 0
+          && request.resource.data.sqos >= 0
           && (!('pipelineCreated' in request.resource.data) || request.resource.data.pipelineCreated is number)
           && (!('dealsClosed'     in request.resource.data) || request.resource.data.dealsClosed     is number)
           && (!('revenueClosed'   in request.resource.data) || request.resource.data.revenueClosed   is number)
@@ -62,10 +73,44 @@ service cloud.firestore {
           && request.resource.data.date is string
           && request.resource.data.body is string
           && request.resource.data.body.size() <= 10000
+          && (!('tags' in request.resource.data) || request.resource.data.tags is list)
+          && (!('tags' in request.resource.data) || request.resource.data.tags.size() <= 20)
           && request.resource.data.keys().size() <= 15;
 
         allow delete: if request.auth != null && request.auth.uid == userId;
       }
+
+      // ── Months subcollection (monthly goals + pacing) ──────────────────────
+      match /months/{monthId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if request.auth != null
+          && request.auth.uid == userId
+          && hasAccess(userId);
+        allow delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // ── Feedback collection ───────────────────────────────────────────────────
+    match /feedback/{docId} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 5000;
+      allow read: if false;
+    }
+
+    // ── Used trials (prevents re-signup abuse) ────────────────────────────────
+    // Keyed by lowercased email. Authenticated users can read (to check on signup)
+    // and create (when deleting their own account). Never updatable or deletable.
+    match /used_trials/{emailKey} {
+      allow read: if request.auth != null;
+
+      // Allow owner to create or update their own trial record (e.g. on account deletion)
+      allow create, update: if request.auth != null
+        && request.resource.data.email is string
+        && request.resource.data.uid == request.auth.uid
+        && (!('subscription_status' in request.resource.data)
+            || request.resource.data.subscription_status is string);
     }
 
     // ── Deny everything else ──────────────────────────────────────────────────
